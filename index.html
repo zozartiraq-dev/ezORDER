@@ -76,7 +76,9 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px
 #inl{display:none}
 #cmk{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;display:none}
 #cmk .pzh{position:absolute;width:0;height:0;pointer-events:none}
-#cmk .pzh svg{position:absolute;left:-28px;top:-28px;overflow:visible;filter:drop-shadow(0 2px 4px #000a);animation:pzB 1.8s ease-in-out infinite}
+#bTf{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;animation:up .25s ease}
+#bTf .chip{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:14px}
+#cmk .pzh svg{position:absolute;left:-17px;top:-17px;overflow:visible;filter:drop-shadow(0 2px 4px #000a);animation:pzB 1.8s ease-in-out infinite}
 #cmk .pzh .bd{fill:#0f766e;stroke:#fff;stroke-width:3}
 #cmk .pzh line,#cmk .pzh polyline{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pzB{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -300,7 +302,7 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
 <div id="sAbout" class="hide">
   <div class="top"><h1><i data-i="info"></i> ميزات التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
   <div class="card about"><h3>إنشاء الأوردر</h3><ul><li>اقتراح اسم الصيدلية من أول 3 أحرف (559 صيدلية جاهزة) حتى مع اختلاف الكتابة والأسماء المتشابهة</li><li>إضافة أكثر من مذخر مع اقتراح الأسماء المستعملة سابقاً</li><li>اقتراح المواد من أول 3 أحرف مع اسم الشركة (317 منتجاً جاهزاً)</li><li>إضافة أي عدد من المواد مع العدد لكل مادة</li><li>حقل النسبة % يحسب الكمية الإضافية تلقائياً ويعرض الإجمالي مباشرة (مثل 10 +1)</li><li>أزرار الشركات: ضغطة واحدة تضيف اسم الشركة للمادة وتفتح حقلاً جديداً</li><li>حقلان اختياريان: بالتعاون مع، والملاحظة</li></ul></div>
-  <div class="card about"><h3>الصور والتحرير</h3><ul><li>إضافة أكثر من صورة للأوردر الواحد مع معاينة بزر العين</li><li>قص الصورة بإطار واضح تسحب زواياه وحوافه</li><li>قلم وممحاة بألوان وأحجام مختلفة مع زر تراجع</li><li>نسخ وصف الطلبية داخل الصورة تلقائياً بالاتجاه الصحيح للكتابة</li><li>تحريك النص بالسحب وتكبيره وتصغيره بحرية من الدائرة في زاويته</li><li>تعديل كلام النص واختيار لون الكتابة ولون الخلفية وشفافيتها</li><li>فصل النص إلى جزئين في مكانين مختلفين إذا ضاقت الصورة</li><li>خيار إرسال الوصف أسفل الصورة أو الاكتفاء بالنص داخلها</li></ul></div>
+  <div class="card about"><h3>الصور والتحرير</h3><ul><li>إضافة أكثر من صورة للأوردر الواحد مع معاينة بزر العين</li><li>قص الصورة بإطار واضح تسحب زواياه وحوافه، مع تدويرها وقلبها يميناً ويساراً وفوق وتحت</li><li>قلم وممحاة بألوان وأحجام مختلفة مع زر تراجع</li><li>نسخ وصف الطلبية داخل الصورة تلقائياً بالاتجاه الصحيح للكتابة</li><li>تحريك النص بالسحب، وتكبيره وتصغيره بإصبع واحد من العلامة في زاويته</li><li>تعديل كلام النص واختيار لون الكتابة ولون الخلفية وشفافيتها</li><li>فصل النص إلى جزئين في مكانين مختلفين إذا ضاقت الصورة</li><li>خيار إرسال الوصف أسفل الصورة أو الاكتفاء بالنص داخلها</li></ul></div>
   <div class="card about"><h3>الإرسال والحفظ</h3><ul><li>إرسال الطلبية عبر واتساب بوصف مرتب مع كل الصور</li><li>حفظ تلقائي عند الإرسال، وزر حفظ يدوي</li><li>فتح الطلبيات المحفوظة وتعديلها وإعادة إرسالها أو حذفها</li></ul></div>
   <div class="card about"><h3>الإعدادات</h3><ul><li>تنسيق الخط لكل جزء: الصيدلية، المذخر، العدد والترقيم، الملاحظة (عريض، مائل، يتوسطه خط، خط ثابت، عادي)</li><li>ترقيم المواد بأرقام عادية أو إيموجي أو رموز، مع إضافة رمز خاص من الكيبورد</li><li>اختيار إيموجي لكل حقل أو إخفاؤه، مع إضافة إيموجي من الكيبورد، وإظهار التاريخ أو إخفاؤه</li><li>إضافة الشركات وحذفها</li><li>إدارة الصيدليات والمواد المقترحة: إضافة وتعديل وحذف فردي أو جماعي، بحث، وعرض المزيد</li><li>استيراد الصيدليات والمواد من ملف Excel مع تنزيل نموذج جاهز</li><li>معاينة مباشرة لكل إعداد قبل اعتماده</li></ul></div>
   <div class="card about"><h3>عام</h3><ul><li>يعمل بدون إنترنت ومعه، وإنما الإنترنت للإرسال فقط</li><li>وضع نهاري وليلي</li><li>حركات ناعمة وأيقونات بسيطة</li><li>واجهة عربية كاملة تعمل على الهاتف والكمبيوتر بدون تثبيت</li></ul></div>
@@ -418,6 +420,12 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
       <label class="opt"><input type="checkbox" id="edCap">إرسال وصف الطلبية أسفل الصورة أيضاً</label>
       <button class="sec" style="width:100%" onclick="edRegen()">إعادة كتابة النص من الطلبية</button>
     </div>
+    <div id="bTf" data-v="c">
+      <button class="chip" onclick="edXf('rl')"><i data-i="rotl"></i> تدوير يسار</button>
+      <button class="chip" onclick="edXf('rr')"><i data-i="rotr"></i> تدوير يمين</button>
+      <button class="chip" onclick="edXf('fh')"><i data-i="flh"></i> قلب أفقي</button>
+      <button class="chip" onclick="edXf('fv')"><i data-i="flv"></i> قلب عمودي</button>
+    </div>
     <div id="bCrop" data-v="c">
       <button class="ib ok big" onclick="setMode('view')"><i data-i="check"></i></button>
       <span class="mut">اسحب زوايا الإطار أو حوافه</span>
@@ -495,7 +503,7 @@ function edTour(){if(!tipsOn()||!H.on||H.e)return;H.e=1;var tk=ED;
   setTimeout(function(){if(ED!==tk)return;var h=handleEl();
     function s2(){if(ED!==tk)return;tip($('tabP'),'هذا القلم للرسم فوق المادة الغير مرغوب فيها',{ok:s3})}
     function s3(){if(ED!==tk)return;tip($('tabT'),'اضغط على علامة أء لتدخل إليها وتتعرف على كل تفاصيلها',{ok:function(){if(ED===tk)H.wt=1}})}
-    if(h)tip(h,'ضع إصبعين على النص واسحبهما لتكبيره وتصغيره وتدويره، والعلامة في الزاوية اليسرى السفلى من النص تدلك على ذلك',{up:1,ok:s2});else s2()},500)}
+    if(h)tip(h,'اسحب العلامة الصغيرة في الزاوية اليسرى السفلى من النص بإصبع واحد لتكبيره وتصغيره، وبإصبعين تدوّره',{up:1,ok:s2});else s2()},500)}
 function edTxTour(){var tk=ED,i=0,S=[
   ['tgDir','اتجاه النص: كل ضغطة تغيّر محاذاة النص (تلقائي، يمين، يسار)',0],
   ['tgBgs','شكل الخلفية: مربع واحد للنص كله، أو خلفية ملاصقة لكل سطر',0],
@@ -513,7 +521,7 @@ function edTxTour(){var tk=ED,i=0,S=[
     if(s[0]=='barV'){var r=el.getBoundingClientRect();el=vr(r.left,r.top+r.height/2-10,r.width,20)}else el.scrollIntoView({block:'nearest'});
     tip(el,s[1],{up:s[2],ok:nx})}
   function fin(){tip(null,'هذه كل تفاصيل علامة أء',{pop:1,big:1,ok:function(){if(ED!==tk)return;setMode('view');setTimeout(crp,300)}})}
-  function crp(){if(ED!==tk)return;tip($('tabC'),'علامة تغيير حجم الصورة: اضغط عليها ثم اسحب زوايا الإطار أو حوافه لقص الصورة وتصغيرها',{ok:function(){setTimeout(chk,200)}})}
+  function crp(){if(ED!==tk)return;tip($('tabC'),'علامة تغيير الصورة: اضغط عليها لقص الصورة بسحب زوايا الإطار، أو لتدويرها وقلبها',{ok:function(){setTimeout(chk,200)}})}
   function chk(){if(ED!==tk)return;tip(document.querySelector('#bView .ib.ok'),'اضغط على علامة الصح لحفظ التعديلات',{up:1})}
   setTimeout(nx,350)}
 function tipsUI(){var on=tipsOn();document.querySelectorAll('.okc').forEach(function(b){b.parentNode.style.display=on?'':'none'});if(!on)bubClose()}
@@ -652,6 +660,7 @@ eraser:'<path d="M20 20H8L3.5 15.5a1.4 1.4 0 0 1 0-2L13.5 3.5a1.4 1.4 0 0 1 2 0L
 pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
 user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'};
+ICO.rotl='<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>';ICO.rotr='<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>';ICO.flh='<path d="M12 3v18"/><path d="M8 7l-5 5 5 5z"/><path d="M16 7l5 5-5 5z"/>';ICO.flv='<path d="M3 12h18"/><path d="M7 8l5-5 5 5z"/><path d="M7 16l5 5 5-5z"/>';
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'}
 function hydrate(root){(root||document).querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=ic(e.getAttribute('data-i'))})}
 function g1(v){v=(v||'').trim();if(!v)return '';try{if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(v)[Symbol.iterator]().next();if(it.value)return it.value.segment}}catch(e){}return Array.from(v)[0]}
@@ -881,19 +890,33 @@ function openEd(){if(!baseImg){toast('انتظر لحظة ثم أعد المحا
 function rebuildLY(){var x=LY.getContext('2d');x.clearRect(0,0,LY.width,LY.height);ED.strokes.forEach(function(st){strokeDraw(x,st,LY.width,LY.height)});refreshFL()}
 function refreshFL(){var x=FL.getContext('2d');x.clearRect(0,0,FL.width,FL.height);x.drawImage(baseImg,0,0);x.drawImage(LY,0,0)}
 function setMode(m){ED.mode=m;if(m=='text'&&!ED.use){ED.use=true;$('edUse').checked=true}
-  if(m=='crop')ED.crPrev={x:ED.cr.x,y:ED.cr.y,w:ED.cr.w,h:ED.cr.h};
+  if(m=='crop'){ED.crPrev={x:ED.cr.x,y:ED.cr.y,w:ED.cr.w,h:ED.cr.h};ED.crSnap={b:baseImg,cr:{x:ED.cr.x,y:ED.cr.y,w:ED.cr.w,h:ED.cr.h},st:JSON.parse(JSON.stringify(ED.strokes)),t:JSON.parse(JSON.stringify(ED.t)),bc:!!ED.baseChg}}
   var code={view:'v',pen:'p',text:'t',crop:'c'}[m];
   document.querySelectorAll('#ed [data-v]').forEach(function(e){e.style.display=e.getAttribute('data-v').split(',').indexOf(code)>=0?'':'none'});
   $('tabP').classList.toggle('on',m=='pen');$('tabT').classList.toggle('on',m=='text');updSw();drawEd();if(m=='text'&&H.wt){H.wt=0;edTxTour()}}
-function cropNo(){ED.cr=ED.crPrev;setMode('view')}
+function edRebase(N){var w=N.naturalWidth||N.width,h=N.naturalHeight||N.height;if(!N.naturalWidth){N.naturalWidth=w;N.naturalHeight=h}baseImg=N;FL=document.createElement('canvas');FL.width=w;FL.height=h;LY=document.createElement('canvas');LY.width=w;LY.height=h;ED.strokes=[];rebuildLY()}
+function edXf(kd){if(!ED||!baseImg)return;
+  var W0=FL.width,H0=FL.height,r=ED.cr,T=ED.t,cw=r.w*W0,ch=r.h*H0,F=buildFull(ED.strokes,baseImg),rt=kd=='rl'||kd=='rr',N=document.createElement('canvas'),x;
+  N.width=rt?H0:W0;N.height=rt?W0:H0;x=N.getContext('2d');
+  if(kd=='rr'){x.translate(H0,0);x.rotate(Math.PI/2)}else if(kd=='rl'){x.translate(0,W0);x.rotate(-Math.PI/2)}else if(kd=='fh'){x.translate(W0,0);x.scale(-1,1)}else{x.translate(0,H0);x.scale(1,-1)}
+  x.drawImage(F,0,0);
+  function pt(X,Y){return kd=='rr'?[1-Y,X]:kd=='rl'?[Y,1-X]:kd=='fh'?[1-X,Y]:[X,1-Y]}
+  var a=pt(r.x,r.y),b=pt(r.x+r.w,r.y+r.h);
+  ED.cr={x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(b[0]-a[0]),h:Math.abs(b[1]-a[1])};
+  if(T){[['x','y'],['x2','y2']].forEach(function(k){if(T[k[0]]!=null&&T[k[1]]!=null){var q=pt(T[k[0]],T[k[1]]);T[k[0]]=q[0];T[k[1]]=q[1]}});
+    if(rt){var f=cw/ch;['size','size2'].forEach(function(k){if(T[k]!=null)T[k]=Math.max(1.2,Math.min(20,T[k]*f))})}
+    else['rot','rot2'].forEach(function(k){if(T[k])T[k]=-T[k]})}
+  ED.baseChg=true;edRebase(N);drawEd()}
+function cropNo(){var s=ED.crSnap;if(s){ED.cr=s.cr;if(baseImg!==s.b)edRebase(s.b);ED.strokes=s.st;ED.t=s.t;ED.baseChg=s.bc;rebuildLY()}else ED.cr=ED.crPrev;setMode('view')}
 function setTg(t){ED.target=t;$('tgTc').classList.toggle('on',t=='tc');$('tgBg').classList.toggle('on',t=='bg');updSw()}
 function setPen(t,sz){ED.pen=t;if(sz){ED.ps=sz;$('penSize').value=sz}
   [['pb0','e',0],['pb1','p',0.6],['pb2','p',1.6],['pb3','p',4]].forEach(function(a){$(a[0]).classList.toggle('on',ED.pen==a[1]&&(a[1]=='e'||ED.ps==a[2]))})}
 function fitCv(){var c=$('cv'),st=$('stage'),sc=Math.min(st.clientWidth/c.width,st.clientHeight/c.height);c.style.width=Math.floor(c.width*sc)+'px';c.style.height=Math.floor(c.height*sc)+'px'}
+function hpos(b){var c=$('cv'),k=kf(c),m=18*k,r=b.rot||0,dx=b.x-b.cx,dy=b.y+b.h-b.cy,qx=b.cx+dx*Math.cos(r)-dy*Math.sin(r),qy=b.cy+dx*Math.sin(r)+dy*Math.cos(r);return[Math.max(m,Math.min(c.width-m,qx)),Math.max(m,Math.min(c.height-m,qy))]}
 function cmk(){var w=$('cmk');if(!w)return;
   if(!ED||!TB||!ED.use||ED.inl||ED.mode=='pen'||ED.mode=='crop'){w.style.display='none';return}
   var c=$('cv'),sr=$('stage').getBoundingClientRect(),cr=c.getBoundingClientRect(),sx=cr.width/c.width,h='';
-  TB.forEach(function(b){var r=b.rot||0,dx=b.x-b.cx,dy=b.y+b.h-b.cy,qx=b.cx+dx*Math.cos(r)-dy*Math.sin(r),qy=b.cy+dx*Math.sin(r)+dy*Math.cos(r),px=cr.left-sr.left+qx*sx,py=cr.top-sr.top+qy*sx;px=Math.max(28,Math.min(sr.width-28,px));py=Math.max(28,Math.min(sr.height-28,py));h+='<div class="pzh" style="left:'+px+'px;top:'+py+'px"><svg viewBox="-30 -30 60 60" width="56" height="56"><circle class="bd" r="27"/><line x1="-11" y1="11" x2="11" y2="-11"/><polyline points="-12,3 -12,12 -3,12"/><polyline points="12,-3 12,-12 3,-12"/></svg></div>'});
+  TB.forEach(function(b){var hp=hpos(b),px=cr.left-sr.left+hp[0]*sx,py=cr.top-sr.top+hp[1]*sx;h+='<div class="pzh" style="left:'+px+'px;top:'+py+'px"><svg viewBox="-30 -30 60 60" width="34" height="34"><circle class="bd" r="27"/><line x1="-11" y1="11" x2="11" y2="-11"/><polyline points="-12,3 -12,12 -3,12"/><polyline points="12,-3 12,-12 3,-12"/></svg></div>'});
   w.className=DRG?'still':'';w.innerHTML=h;w.style.display='block'}
 function drawEd(){drawEd0();cmk()}
 function drawEd0(){if(!ED||!baseImg)return;var c=$('cv'),W0=FL.width,H0=FL.height,r=ED.cr,x,k;TB=null;
@@ -922,13 +945,14 @@ function edCrReset(){ED.cr={x:0,y:0,w:1,h:1};drawEd()}
 function saveEdSet(){var T=ED&&ED.t;if(T)save('edset',{tc:T.tc,bg:T.bg,op:T.op})}
 function edOk(){if(ED&&ED.use)saveEdSet();setMode('view')}
 function closeEd(){bubClose();H.wt=0;$('ed').classList.add('hide');ED=null}
-function applyEd(){var T=ED.t;T.cap=$('edCap').checked;if(ED.use)saveEdSet();OV=ED.use?T:null;var cr=ED.cr,full=cr.x<0.001&&cr.y<0.001&&cr.w>0.999&&cr.h>0.999;
+function applyEd(){var T=ED.t;if(ED.baseChg&&baseImg.toDataURL){IMGS[EI].img=baseImg.toDataURL('image/jpeg',0.88);IMGS[EI].el=baseImg}T.cap=$('edCap').checked;if(ED.use)saveEdSet();OV=ED.use?T:null;var cr=ED.cr,full=cr.x<0.001&&cr.y<0.001&&cr.w>0.999&&cr.h>0.999;
   ED.strokes.forEach(function(st){st.pts=st.pts.map(function(q){return[Math.round(q[0]*1e4)/1e4,Math.round(q[1]*1e4)/1e4]})});
   IM=(ED.strokes.length||!full)?{cr:full?null:cr,strokes:ED.strokes}:null;IMGS[EI].ov=OV;IMGS[EI].im=IM;closeEd();showImg();toast('تم تطبيق التعديلات ✅');hEd()}
 function removeOv(){IMGS[EI].ov=null;IMGS[EI].im=null;OV=null;IM=null;closeEd();showImg()}
 function edPoint(e){var c=$('cv'),r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
 function edDown(e){if(!ED)return;var c=$('cv'),p=edPoint(e),k=kf(c),m=ED.mode,W0=FL.width,H0=FL.height;
   if(m=='text'||m=='view'){ED.ptrs=ED.ptrs||{};ED.ptrs[e.pointerId]={x:e.clientX,y:e.clientY,id:e.pointerId};if(!ED.use||!TB)return;var ks=Object.keys(ED.ptrs);if(ks.length>=2){pzStart(ED.ptrs[ks[0]],ED.ptrs[ks[1]]);c.setPointerCapture(e.pointerId);return}var hit=null;
+    for(var j0=TB.length-1;j0>=0&&!hit;j0--){var b0=TB[j0],h0=hpos(b0);if(Math.hypot(p[0]-h0[0],p[1]-h0[1])<30*k)hit={k:'rs',i:b0.i,cx:b0.cx,cy:b0.cy,s0:ED.t[KB[b0.i][2]],d0:Math.max(10,Math.hypot(p[0]-b0.cx,p[1]-b0.cy))}}
     for(var j=TB.length-1;j>=0&&!hit;j--){var b=TB[j],q=KB[b.i];
       if(inBox(p,b))hit={k:'mv',i:b.i,x:p[0],y:p[1],ox:ED.t[q[0]],oy:ED.t[q[1]],px:e.clientX,py:e.clientY}}
     if(!hit)return;DRG=hit}
@@ -957,7 +981,7 @@ function pzMove(){var d=DRG,A=ED.ptrs[d.a],B=ED.ptrs[d.b];if(!A||!B)return;var q
   var n=Math.abs(Math.atan2(Math.sin(d.rot),Math.cos(d.rot)));if(n>=0.12)d.away=true;var sn=d.away&&n<0.06;
   if(sn&&ED.snap!==d.i){try{if(navigator.vibrate)navigator.vibrate(25)}catch(x){}}
   ED.snap=sn?d.i:-1;
-  ED.t[q[2]]=Math.max(1.2,Math.min(20,d.s0*Math.hypot(B.x-A.x,B.y-A.y)/d.d0));ED.t[q[3]]=sn?0:d.rot;drawEd()}
+  ED.t[q[3]]=sn?0:d.rot;drawEd()}
 function upPtr(e,cancel){var d=DRG;if(ED&&ED.ptrs)delete ED.ptrs[e.pointerId];DRG=null;if(ED&&ED.snap>=0){ED.snap=-1;drawEd()}else cmk();
   if(d&&d.k=='mv'&&!d.moved&&!cancel&&ED&&(ED.mode=='text'||ED.mode=='view'))inlOpen(d.i)}
 /* تحرير النص من داخل المربع */
