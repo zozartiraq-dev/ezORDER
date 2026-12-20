@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ezORDER</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232dd4bf%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%230d9488%22/%3E%3Cstop offset=%221%22 stop-color=%22%23115e59%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fb%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f59e0b%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fc%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2314b8a6%22/%3E%3Cstop offset=%221%22 stop-color=%22%230f766e%22/%3E%3C/linearGradient%3E%3CclipPath id=%22fk%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22 fill=%22url(%23fa)%22/%3E%3Cpath clip-path=%22url(%23fk)%22 d=%22M0 0H512V190C390 140 190 190 0 110Z%22 fill=%22%23fff%22 opacity=%22.1%22/%3E%3Crect x=%22132%22 y=%22108%22 width=%22248%22 height=%22320%22 rx=%2240%22 fill=%22%23000%22 opacity=%22.2%22/%3E%3Crect x=%22132%22 y=%2296%22 width=%22248%22 height=%22320%22 rx=%2240%22 fill=%22%23fff%22/%3E%3Crect x=%22170%22 y=%22144%22 width=%22120%22 height=%2224%22 rx=%2212%22 fill=%22%2399f6e4%22/%3E%3Crect x=%22170%22 y=%22190%22 width=%2284%22 height=%2224%22 rx=%2212%22 fill=%22%23ccfbf1%22/%3E%3Cpath d=%22M186 316l50 50 92-112%22 fill=%22none%22 stroke=%22url(%23fc)%22 stroke-width=%2240%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%22376%22 cy=%22132%22 r=%2260%22 fill=%22url(%23fb)%22 stroke=%22%230d9488%22 stroke-width=%2210%22/%3E%3Cpath d=%22M388 98L350 140H372L362 168L402 122H380Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="ezORDER">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f5;--card:#fff;--tx:#14211d;--mut:#667570;--bd:#d9e2df;--pri:#0f766e;--pt:#fff;--dng:#c0392b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--card:#18231f;--tx:#e8f0ed;--mut:#93a39d;--bd:#2a3a35;--pri:#2bb3a5;--pt:#06201c;--dng:#ff7b6b}}
+@media(prefers-color-scheme:light){:root[data-theme="dark"]{--bg:#0f1715;--card:#18231f;--tx:#e8f0ed;--mut:#93a39d;--bd:#2a3a35;--pri:#2bb3a5;--pt:#06201c;--dng:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0f1715;--card:#18231f;--tx:#e8f0ed;--mut:#93a39d;--bd:#2a3a35;--pri:#2bb3a5;--pt:#06201c;--dng:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:16px}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--pri);border-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px}
+.pri{background:var(--pri);color:var(--pt);font-weight:700}
+.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.dng{background:transparent;color:var(--dng);border:1px solid var(--dng)}
+.big{width:100%;padding:18px;font-size:19px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row .qty{width:72px;flex:none}
+.x{flex:none;width:40px;padding:10px 0;background:transparent;color:var(--dng);border:1px solid var(--bd)}
+.rel{position:relative;flex:1}
+.sug{position:absolute;inset-inline:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-top:2px;box-shadow:0 6px 18px #0003;max-height:180px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.sug div{padding:10px 12px;border-bottom:1px solid var(--bd)}
+.sug div:last-child{border:0}
+.sug div:hover{background:var(--bg)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .full{grid-column:1/-1}
+.wa{background:#25d366;color:#04230f;font-weight:700}
+.tg{background:#229ed9;color:#fff;font-weight:700}
+#prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px;display:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.mut{color:var(--mut);font-size:14px}
+.ord{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .btns{display:flex;gap:6px}
+.ord button{padding:8px 10px;font-size:14px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;display:none;z-index:9}
+.hide{display:none}
+.opt{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:400}
+.opt input{width:22px;height:22px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:transparent;border:1px solid var(--bd);color:var(--tx);padding:7px 12px}
+.chip.on{background:var(--pri);color:var(--pt);border-color:var(--pri)}
+#emOpts{margin-top:10px}
+.emr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.emr>div{display:flex;gap:4px}
+.emr .chip{padding:5px 8px}
+.pv{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:15px}
+.menu{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:16px;margin-bottom:10px;font-size:17px}
+.fr{margin-bottom:14px}
+#ed{position:fixed;inset:0;z-index:20;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;--bg:#161616;--card:#1d1d1d;--tx:#fff;--mut:#aaa;--bd:#333;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#ed.hide{display:none}
+#edTop{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;min-height:70px}
+#ed .tl,#ed .tr{display:flex;gap:10px;align-items:center}
+.ib{width:46px;height:46px;border-radius:50%;background:#2a2a2a;color:#fff;border:0;font-size:20px;padding:0;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.ib.on,.ib.ok{background:#2bb673}
+.ib.big{width:60px;height:60px;font-size:28px}
+.ib.sm{flex-direction:column;width:44px;height:52px;border-radius:14px;font-size:15px;gap:3px}
+.ib.sm.on{outline:2px solid #fff}
+#stage{flex:1;min-height:34vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#cv{display:block;touch-action:none;background:#000}
+#side{position:absolute;left:10px;top:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#barV{width:28px;flex:1 1 0;height:0;min-height:40px;max-height:300px;border-radius:14px;border:3px solid #fff;touch-action:none;display:block}
+.sw.big{width:30px;height:30px;border:3px solid #fff;margin:0}
+#barH{flex:1 1 0;width:0;min-width:80px;height:40px;border-radius:20px;border:3px solid #fff;touch-action:none;display:block}
+#inl,#inl:focus{position:absolute;z-index:4;margin:0;resize:none;overflow:hidden;box-sizing:border-box;width:auto;border:0;border-radius:0;outline:2px dashed #0f766e;box-shadow:none;font-weight:bold;font-family:"Segoe UI",Tahoma,Arial,sans-serif;white-space:pre-wrap;transform-origin:50% 50%}
+#inl{display:none}
+#cmk{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;display:none}
+#cmk .cm{position:absolute;pointer-events:none}
+#cmk .cm i{position:absolute;width:16px;height:16px;border:3px solid #fff;filter:drop-shadow(0 0 2px #0f766e) drop-shadow(0 0 1px #000);animation:cmB 1s ease-in-out infinite}
+#cmk.still .cm i{animation:none;opacity:1}
+#cmk i.a{left:-6px;top:-6px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+#cmk i.b{right:-6px;top:-6px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+#cmk i.c{left:-6px;bottom:-6px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+#cmk i.d{right:-6px;bottom:-6px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+@keyframes cmB{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(1.3)}}
+#bot{padding:10px 14px 16px;max-height:46vh;overflow:auto}
+#bView,#bCrop{display:flex;justify-content:space-between;align-items:center}
+#pnT{overflow:visible}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #888;vertical-align:middle;margin-inline-start:6px}
+.thumb{position:relative;margin-bottom:10px}
+.thumb img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#000;display:block}
+.tb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:8px;background:linear-gradient(transparent,#0009);border-radius:0 0 10px 10px}
+.tb button{background:#000b;color:#fff;border-radius:50%;width:42px;height:42px;padding:0;font-size:18px}
+#pvBox{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center}
+#pvBox.hide{display:none}
+#pvBox img{max-width:100%;max-height:100%;object-fit:contain}
+/* حركة */
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes edIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.45)}50%{box-shadow:0 0 0 12px rgba(15,118,110,0)}}
+@keyframes shine{0%{background-position:0 0}100%{background-position:200% 0}}
+button{transition:transform .15s ease,filter .2s ease,background-color .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.95)}
+@media(hover:hover){button:hover{filter:brightness(1.08)}.big:hover,.menu:hover{transform:translateY(-2px)}}
+input,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(15,118,110,.18)}
+#home,#form,#sMenu,#sFont,#sNum,#sEmoji,#sComp{animation:pgIn .38s cubic-bezier(.2,.8,.2,1)}
+#form>.card,#home>.card,#sMenu>.menu{animation:up .45s cubic-bezier(.2,.8,.2,1) backwards}
+#form>*:nth-child(2),#home>*:nth-child(2),#sMenu>*:nth-child(2){animation-delay:.04s}
+#form>*:nth-child(3),#home>*:nth-child(3),#sMenu>*:nth-child(3){animation-delay:.08s}
+#form>*:nth-child(4),#home>*:nth-child(4),#sMenu>*:nth-child(4){animation-delay:.12s}
+#form>*:nth-child(5),#home>*:nth-child(5),#sMenu>*:nth-child(5){animation-delay:.16s}
+#form>*:nth-child(6),#sMenu>*:nth-child(6){animation-delay:.2s}
+#form>*:nth-child(7){animation-delay:.24s}
+#list .card{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}
+#list .card:nth-child(2){animation-delay:.05s}#list .card:nth-child(3){animation-delay:.1s}#list .card:nth-child(4){animation-delay:.15s}#list .card:nth-child(n+5){animation-delay:.2s}
+#home .pri.big{animation:glow 2.8s ease-in-out infinite;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:200% 100%;background-repeat:no-repeat}
+#home .pri.big:hover{animation:glow 2.8s ease-in-out infinite,shine 1.2s linear infinite}
+#items .row,#dists .row{animation:up .3s ease backwards}
+.sug{animation:drop .18s ease}
+.sug div{transition:background-color .15s,padding .15s}
+.sug div:hover{padding-inline-start:18px}
+.chip{transition:background-color .2s,color .2s,transform .15s,border-color .2s}
+.chip.on{transform:scale(1.04)}
+#toast{animation:toastIn .3s cubic-bezier(.2,.8,.2,1)}
+#st2{animation:slideUp .3s cubic-bezier(.2,.8,.2,1)}
+#ed:not(.hide){animation:edIn .3s ease}
+#pvBox:not(.hide){animation:fade .25s ease}
+#pnT,#pnP,#bView,#bCrop{animation:up .25s ease}
+.ib{transition:transform .15s,background-color .2s,box-shadow .2s}
+.ib.ok{box-shadow:0 0 0 0 rgba(43,182,115,.5)}
+#bView .ib.ok{animation:glow 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.6);filter:brightness(1)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0);filter:brightness(1.8)}}
+.tb button,#edTop .ib:not(.ok){animation:blink 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{position:relative}
+.card:focus-within{z-index:5}
+#dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+#dlg.hide{display:none}
+.dbox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:340px;width:100%;animation:edIn .2s}
+#dmsg{margin-bottom:14px;font-weight:600;overflow-wrap:anywhere}
+[data-i]{display:inline-flex;align-items:center;vertical-align:middle}
+svg.i{width:1.2em;height:1.2em;flex:none}
+button svg.i{margin-inline-end:6px}
+.x svg.i,.ib svg.i,.tb svg.i,#thBtn svg.i,.menu svg.i,.chev svg.i{margin:0}
+.x svg.i{width:18px;height:18px}.tb svg.i{width:20px;height:20px}.ib svg.i{width:22px;height:22px}
+h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26px}
+.menu{display:flex;align-items:center;gap:12px}.menu svg.i{width:22px;height:22px;color:var(--pri)}.menu .chev{margin-inline-start:auto;opacity:.45}
+.emi{width:50px;padding:6px;text-align:center;font-size:18px;flex:none}
+.emr>div{flex-wrap:wrap;justify-content:flex-end}
+#items .row{flex-wrap:wrap}
+.bxl{flex:0 0 100%;display:none;font-size:13px;color:var(--pri);font-weight:600;margin:-2px 0 2px}
+.pw{position:relative;width:72px;flex:none}
+.pw .qty{width:100%}
+.pg{position:absolute;left:13px;top:0;bottom:0;display:none;align-items:center;pointer-events:none;white-space:pre;direction:ltr;color:var(--mut)}
+.pg span{visibility:hidden}
+.about h3{margin:0 0 8px;font-size:17px;color:var(--pri)}
+.about ul{margin:0;padding-inline-start:20px;line-height:1.9}
+.sig{text-align:center;color:var(--mut);font-size:14px;margin:18px 0 8px}
+.sig a{color:var(--pri);text-decoration:none;font-weight:700}
+.lg{display:inline-flex;align-items:center;gap:9px;direction:ltr;vertical-align:middle}
+.lg svg{width:38px;height:38px;flex:none;filter:drop-shadow(0 3px 6px rgba(15,118,110,.35))}
+.lgt{font-weight:800;font-size:25px;letter-spacing:1px;color:var(--tx);line-height:1}
+.lgt b{font-weight:900;letter-spacing:0;background:linear-gradient(90deg,#14b8a6,#84cc16);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lg.xl{gap:12px}.lg.xl svg{width:92px;height:92px}.lg.xl .lgt{font-size:42px}
+.abt{text-align:center}
+.abt .lg{margin:10px 0 18px}
+.abt p{line-height:1.9;margin:0 0 16px}
+.abt .cr{border-top:1px solid var(--bd);padding-top:14px}
+.abt .cr b{display:block;font-size:19px;margin-top:4px;color:var(--pri)}
+.dd{animation:ddn .2s}@keyframes ddn{from{opacity:0;transform:translateY(-6px)}}
+.emi{cursor:pointer}
+#emPk{position:fixed;inset:0;z-index:60;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+#emPk .sh{background:var(--card);color:var(--tx);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:65vh;display:flex;flex-direction:column;gap:10px;animation:emUp .22s}
+@keyframes emUp{from{transform:translateY(40px);opacity:0}}
+.emtabs{display:flex;gap:6px;overflow-x:auto;flex:none}.emtabs .chip{white-space:nowrap;flex:none}
+.emgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;overflow-y:auto}
+.emgrid button{font-size:27px;background:none;border:0;padding:7px 0;border-radius:10px;cursor:pointer}.emgrid button:active{background:var(--bd)}
+.okc{width:46px;height:46px;border-radius:50%;background:#16a34a;color:#fff;border:0;display:flex;align-items:center;justify-content:center;padding:0}
+.bub{position:absolute;z-index:50;background:var(--pri);color:var(--pt);padding:11px 15px;border-radius:18px;font-size:15px;font-weight:700;line-height:1.6;box-shadow:0 6px 20px #0004;cursor:pointer;text-align:right;animation:bubIn .28s cubic-bezier(.2,.9,.3,1.3);transform-origin:var(--ax,50%) 0}
+.bub.up{transform-origin:var(--ax,50%) 100%}
+.bub::after{content:"";position:absolute;top:-8px;left:var(--ax,50%);margin-left:-8px;border-style:solid;border-width:0 8px 8px;border-color:transparent transparent var(--pri)}
+.bub.up::after{top:auto;bottom:-8px;border-width:8px 8px 0;border-color:var(--pri) transparent transparent}
+.bub.fix{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:min(300px,90vw);bottom:calc(24px + env(safe-area-inset-bottom,0px));transform-origin:50% 100%}
+.bub.fix::after{display:none}.bub small{display:block;font-weight:400;opacity:.85;font-size:12px}
+@keyframes bubIn{from{opacity:0;transform:scale(.6) translateY(8px)}}
+.imgbtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;padding:13px 12px;border-radius:14px;border:2px solid var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card));color:var(--pri);font-size:16px;font-weight:700;cursor:pointer;text-align:center;animation:imgPulse 1.1s ease-in-out infinite}
+.imgbtn.calm{animation:none;box-shadow:none}
+@keyframes imgPulse{0%,100%{background:color-mix(in srgb,var(--pri) 10%,var(--card));box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 55%,transparent)}50%{background:color-mix(in srgb,var(--pri) 30%,var(--card));box-shadow:0 0 0 10px color-mix(in srgb,var(--pri) 0%,transparent)}}
+.bub.pop{position:fixed;left:0;right:0;top:38%;margin:0 auto;width:max-content;max-width:min(300px,86vw);background:#4f46e5;color:#fff;text-align:center;padding:16px 18px;font-size:16px;cursor:default;box-shadow:0 10px 34px #0006;transform-origin:50% 50%;animation:popIn .32s cubic-bezier(.2,.9,.3,1.4)}
+.bub.pop::after{display:none}
+.bub.pop button{display:block;width:100%;margin-top:12px;background:#fff;color:#4f46e5;border:0;border-radius:12px;padding:10px;font-size:16px;font-weight:800;cursor:pointer}
+.bubk{position:fixed;inset:0;z-index:49;background:transparent}
+.bub .gt{display:block;width:100%;margin-top:10px;background:#fff;color:#0f766e;border:0;border-radius:12px;padding:9px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.bub .gt.big{font-size:28px;padding:14px}
+.bubr{position:absolute;z-index:48;border:3px solid #e11d48;border-radius:16px;pointer-events:none;animation:ringB .7s ease-in-out infinite}
+@keyframes ringB{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(225,29,72,.6)}50%{opacity:.3;box-shadow:0 0 0 9px rgba(225,29,72,0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="home">
+  <div class="top"><h1><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="ha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#115e59"/></linearGradient><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient><clipPath id="hk"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#ha)"/><path clip-path="url(#hk)" d="M0 0H512V190C390 140 190 190 0 110Z" fill="#fff" opacity=".1"/><rect x="132" y="108" width="248" height="320" rx="40" fill="#000" opacity=".2"/><rect x="132" y="96" width="248" height="320" rx="40" fill="#fff"/><rect x="170" y="144" width="120" height="24" rx="12" fill="#99f6e4"/><rect x="170" y="190" width="84" height="24" rx="12" fill="#ccfbf1"/><path d="M186 316l50 50 92-112" fill="none" stroke="url(#hc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="132" r="60" fill="url(#hb)" stroke="#0d9488" stroke-width="10"/><path d="M388 98L350 140H372L362 168L402 122H380Z" fill="#fff"/></svg><span class="lgt"><b>ez</b>ORDER</span></span></h1><div style="display:flex;gap:8px"><button class="sec" id="thBtn" onclick="toggleTheme()"></button><button class="sec" onclick="go('sMenu')"><i data-i="sliders"></i> الإعدادات</button></div></div>
+  <button class="pri big" onclick="newOrder()"><i data-i="plus"></i> إنشاء أوردر جديد</button>
+  <div class="card">
+    <div class="top"><b>الطلبيات المحفوظة</b><span class="mut" id="cnt"></span></div>
+    <div id="list" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div id="form" class="hide">
+  <div class="top"><h1>أوردر جديد</h1><button class="sec" onclick="goHome()">رجوع</button></div>
+
+  <div class="card">
+    <label>اسم الصيدلية</label>
+    <div class="rel"><input id="pharm" placeholder="اكتب أول 3 أحرف للاقتراح" autocomplete="off"></div>
+  </div>
+
+  <div class="card">
+    <label>المذخر</label>
+    <div id="dists"></div>
+    <button class="sec" onclick="addDist()">+ إضافة مذخر</button>
+  </div>
+
+  <div class="card">
+    <label>المواد</label>
+    <div id="items"></div>
+    <div id="addBtns" class="chips"></div>
+    <div style="margin-top:10px"><button class="okc" onclick="itemsDone()" aria-label="تم إدخال المواد"><i data-i="check"></i></button></div>
+  </div>
+
+  <div class="card">
+    <label>بالتعاون مع (اختياري)</label>
+    <input id="coop" placeholder="اكتب الاسم إن وجد">
+    <label style="margin-top:12px">ملاحظة (اختياري)</label>
+    <textarea id="note" rows="2"></textarea>
+  </div>
+
+  <div class="card">
+    <label>صور الأوردر (اختياري)</label>
+    <div id="thumbs"></div>
+    <label class="imgbtn" id="imgBtn" for="img"><span id="imgBtnT">اختيار صورة الأوردر</span></label>
+    <input type="file" id="img" accept="image/*" multiple onchange="pickImg(this)" style="display:none">
+  </div>
+
+  <div class="acts">
+    <button class="wa" onclick="sendWA()">إرسال واتساب</button>
+    <button class="pri" onclick="saveOrder()"><i data-i="save"></i> حفظ الطلبية</button>
+  </div>
+</div>
+<div id="sMenu" class="hide">
+  <div class="top"><h1><i data-i="sliders"></i> الإعدادات</h1><button class="sec" onclick="go('home')">رجوع</button></div>
+  <button class="menu" onclick="go('sFont')"><i data-i="type"></i> تنسيق الخط<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sNum')"><i data-i="list"></i> ترقيم المواد<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sEmoji')"><i data-i="smile"></i> الإيموجي والتاريخ<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sComp')"><i data-i="brief"></i> الشركات<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sPh')"><i data-i="cross"></i> الصيدليات المقترحة<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sPr')"><i data-i="pill"></i> المواد المقترحة<i data-i="chev" class="chev"></i></button>
+  <button class="menu" id="tipsBtn" onclick="tipsTg()"><i data-i="info"></i> <span id="tipsTx">إلغاء الشرح التوضيحي</span></button>
+</div>
+<div id="sFont" class="hide">
+  <div class="top"><h1>تنسيق الخط</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card" id="fontOpts"></div>
+  <div class="mut" style="margin-bottom:6px">النموذج</div><div class="pv" id="pvF"></div>
+</div>
+<div id="sNum" class="hide">
+  <div class="top"><h1>ترقيم المواد</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card"><div id="numOpts" class="chips"></div>
+    <div class="mut" style="margin-top:8px">لإضافة رمز خاص: اضغط على ＋ واختر من القائمة.</div></div>
+  <div class="mut" style="margin-bottom:6px">النموذج</div><div class="pv" id="pvN"></div>
+</div>
+<div id="sEmoji" class="hide">
+  <div class="top"><h1>الإيموجي والتاريخ</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card">
+    <label class="opt"><input type="checkbox" id="cbEmoji" onchange="setOpt('emoji',this.checked)">إظهار الإيموجي</label>
+    <label class="opt"><input type="checkbox" id="cbDate" onchange="setOpt('date',this.checked)">إظهار التاريخ</label>
+    <div id="emOpts"></div>
+    <div class="mut" style="margin-top:6px">لإضافة إيموجي آخر: اضغط على ＋ واختر من القائمة.</div>
+  </div>
+  <div class="mut" style="margin-bottom:6px">النموذج</div><div class="pv" id="pvE"></div>
+</div>
+<div id="sAbout" class="hide">
+  <div class="top"><h1><i data-i="info"></i> ميزات التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
+  <div class="card about"><h3>إنشاء الأوردر</h3><ul><li>اقتراح اسم الصيدلية من أول 3 أحرف (559 صيدلية جاهزة) حتى مع اختلاف الكتابة والأسماء المتشابهة</li><li>إضافة أكثر من مذخر مع اقتراح الأسماء المستعملة سابقاً</li><li>اقتراح المواد من أول 3 أحرف مع اسم الشركة (317 منتجاً جاهزاً)</li><li>إضافة أي عدد من المواد مع العدد لكل مادة</li><li>حقل النسبة % يحسب الكمية الإضافية تلقائياً ويعرض الإجمالي مباشرة (مثل 10 +1)</li><li>أزرار الشركات: ضغطة واحدة تضيف اسم الشركة للمادة وتفتح حقلاً جديداً</li><li>حقلان اختياريان: بالتعاون مع، والملاحظة</li></ul></div>
+  <div class="card about"><h3>الصور والتحرير</h3><ul><li>إضافة أكثر من صورة للأوردر الواحد مع معاينة بزر العين</li><li>قص الصورة بإطار واضح تسحب زواياه وحوافه</li><li>قلم وممحاة بألوان وأحجام مختلفة مع زر تراجع</li><li>نسخ وصف الطلبية داخل الصورة تلقائياً بالاتجاه الصحيح للكتابة</li><li>تحريك النص بالسحب وتكبيره وتصغيره بحرية من الدائرة في زاويته</li><li>تعديل كلام النص واختيار لون الكتابة ولون الخلفية وشفافيتها</li><li>فصل النص إلى جزئين في مكانين مختلفين إذا ضاقت الصورة</li><li>خيار إرسال الوصف أسفل الصورة أو الاكتفاء بالنص داخلها</li></ul></div>
+  <div class="card about"><h3>الإرسال والحفظ</h3><ul><li>إرسال الطلبية عبر واتساب بوصف مرتب مع كل الصور</li><li>حفظ تلقائي عند الإرسال، وزر حفظ يدوي</li><li>فتح الطلبيات المحفوظة وتعديلها وإعادة إرسالها أو حذفها</li></ul></div>
+  <div class="card about"><h3>الإعدادات</h3><ul><li>تنسيق الخط لكل جزء: الصيدلية، المذخر، العدد والترقيم، الملاحظة (عريض، مائل، يتوسطه خط، خط ثابت، عادي)</li><li>ترقيم المواد بأرقام عادية أو إيموجي أو رموز، مع إضافة رمز خاص من الكيبورد</li><li>اختيار إيموجي لكل حقل أو إخفاؤه، مع إضافة إيموجي من الكيبورد، وإظهار التاريخ أو إخفاؤه</li><li>إضافة الشركات وحذفها</li><li>إدارة الصيدليات والمواد المقترحة: إضافة وتعديل وحذف فردي أو جماعي، بحث، وعرض المزيد</li><li>استيراد الصيدليات والمواد من ملف Excel مع تنزيل نموذج جاهز</li><li>معاينة مباشرة لكل إعداد قبل اعتماده</li></ul></div>
+  <div class="card about"><h3>عام</h3><ul><li>يعمل بدون إنترنت ومعه، وإنما الإنترنت للإرسال فقط</li><li>وضع نهاري وليلي</li><li>حركات ناعمة وأيقونات بسيطة</li><li>واجهة عربية كاملة تعمل على الهاتف والكمبيوتر بدون تثبيت</li></ul></div>
+</div>
+<div id="sAbt" class="hide">
+  <div class="top"><h1><i data-i="heart"></i> حول التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
+  <div class="card abt">
+    <div class="lg xl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="xa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#115e59"/></linearGradient><linearGradient id="xb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="xc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient><clipPath id="xk"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#xa)"/><path clip-path="url(#xk)" d="M0 0H512V190C390 140 190 190 0 110Z" fill="#fff" opacity=".1"/><rect x="132" y="108" width="248" height="320" rx="40" fill="#000" opacity=".2"/><rect x="132" y="96" width="248" height="320" rx="40" fill="#fff"/><rect x="170" y="144" width="120" height="24" rx="12" fill="#99f6e4"/><rect x="170" y="190" width="84" height="24" rx="12" fill="#ccfbf1"/><path d="M186 316l50 50 92-112" fill="none" stroke="url(#xc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="132" r="60" fill="url(#xb)" stroke="#0d9488" stroke-width="10"/><path d="M388 98L350 140H372L362 168L402 122H380Z" fill="#fff"/></svg><span class="lgt"><b>ez</b>ORDER</span></div>
+    <p>التطبيق مجاني بالكامل، صُنع لمساعدة المندوب على إنجاز عمله بأسهل وأسرع وأدق طريقة ممكنة.</p>
+    <div class="cr"><span class="mut">الفكرة والتصميم</span><b>علي عبدالكريم</b></div>
+  </div>
+</div>
+<div id="sPh" class="hide">
+  <div class="top"><h1>الصيدليات المقترحة</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card">
+    <button class="pri" id="phTg" style="width:100%;margin-bottom:10px" onclick="tgAdd('ph')">＋ إضافة صيدلية ▾</button>
+    <div id="phAdd" class="hide dd" style="margin-bottom:10px"><div class="row"><input id="phNew" placeholder="اسم صيدلية جديدة"><button class="pri" onclick="mgAdd('ph')">إضافة</button></div></div>
+    <div class="chips" style="margin:6px 0"><button class="sec" onclick="$('phFile').click()"><i data-i="dl"></i> استيراد من Excel</button><button class="sec" onclick="dlTemplate('ph')"><i data-i="file"></i> تنزيل نموذج</button></div>
+    <input type="file" id="phFile" accept=".xlsx,.csv" style="display:none" onchange="mgImport('ph',this)">
+    <div class="mut" style="margin-bottom:8px">العمود A: اسم الصيدلية. تُضاف الأسماء الجديدة فقط ولا يُحذف الموجود.</div>
+    <input id="phQ" placeholder="ابحث في القائمة" oninput="mgQ('ph')">
+    <div id="phBar" class="chips" style="margin:10px 0"></div>
+    <div class="mut" id="phCnt" style="margin:8px 0"></div>
+    <div id="phList"></div>
+  </div>
+</div>
+<div id="sPr" class="hide">
+  <div class="top"><h1>المواد المقترحة</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card">
+    <button class="pri" id="prTg" style="width:100%;margin-bottom:10px" onclick="tgAdd('pr')">＋ إضافة مادة ▾</button>
+    <div id="prAdd" class="hide dd" style="margin-bottom:10px"><div class="row"><input id="prNew" placeholder="اسم المادة"><input id="prCo" placeholder="الشركة" style="width:110px;flex:none"></div>
+    <button class="pri" style="width:100%;margin-top:8px" onclick="mgAdd('pr')">إضافة مادة</button></div>
+    <div class="chips" style="margin:6px 0"><button class="sec" onclick="$('prFile').click()"><i data-i="dl"></i> استيراد من Excel</button><button class="sec" onclick="dlTemplate('pr')"><i data-i="file"></i> تنزيل نموذج</button></div>
+    <input type="file" id="prFile" accept=".xlsx,.csv" style="display:none" onchange="mgImport('pr',this)">
+    <div class="mut" style="margin-bottom:8px">العمود A: اسم المادة، العمود B: الشركة. تُضاف الأسماء الجديدة فقط ولا يُحذف الموجود.</div>
+    <input id="prQ" placeholder="ابحث في القائمة" oninput="mgQ('pr')">
+    <div id="prBar" class="chips" style="margin:10px 0"></div>
+    <div class="mut" id="prCnt" style="margin:8px 0"></div>
+    <div id="prList"></div>
+  </div>
+</div>
+<div id="sComp" class="hide">
+  <div class="top"><h1>الشركات</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
+  <div class="card">
+    <div class="row"><input id="compIn" placeholder="اسم الشركة"><button class="pri" onclick="addComp()">إضافة</button></div>
+    <div id="compList" class="chips"></div>
+  </div>
+</div>
+</div>
+<div class="sig" style="margin-bottom:0"><button class="sec" onclick="go('sAbout')"><i data-i="info"></i> ميزات التطبيق</button> <button class="sec" onclick="go('sAbt')" style="margin-inline-start:6px"><i data-i="heart"></i> حول التطبيق</button></div>
+<div class="sig">علي كريم : <a href="https://wa.me/9647831698069" target="_blank" rel="noopener" dir="ltr">07831698069</a></div>
+<div id="dlg" class="hide"><div class="dbox"><div id="dmsg"></div><div class="acts"><button class="dng" id="dok">حذف نهائي</button><button class="sec" onclick="dclose()">إلغاء</button></div></div></div>
+<div id="pvBox" class="hide">
+  <button class="ib" style="position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px" onclick="pvClose()"><i data-i="x"></i></button>
+  <button class="ib" id="pvPrev" style="position:absolute;left:10px" onclick="pvNav(-1)">‹</button>
+  <button class="ib" id="pvNext" style="position:absolute;right:10px" onclick="pvNav(1)">›</button>
+  <img id="pvImg" alt="">
+</div>
+<div id="ed" class="hide">
+  <div id="edTop">
+    <div class="tl">
+      <button class="ib" id="tabP" data-v="v,p" onclick="setMode('pen')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+      <button class="ib" id="tabT" data-v="v,t" onclick="setMode('text')"><b style="font-size:19px">أء</b></button>
+      <button class="ib" id="tabC" data-v="v" onclick="setMode('crop')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></button>
+      <button class="ib" id="tgDir" data-v="t" onclick="edDirNext()" aria-label="اتجاه النص"></button>
+      <button class="ib" id="tgBgs" data-v="t" onclick="edBgsTg()" aria-label="شكل الخلفية"><b style="font-size:15px;border:2px solid #fff;border-radius:7px;padding:0 6px;line-height:20px">A</b></button>
+      <button class="ib" data-v="p" onclick="edUndo()" ><i data-i="undo"></i></button>
+    </div>
+    <div class="tr">
+      <button class="ib" data-v="v" onclick="closeEd()"><i data-i="x"></i></button>
+      <button class="ib ok" data-v="p,t" onclick="edOk()"><i data-i="check"></i></button>
+    </div>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <textarea id="inl" dir="auto"></textarea>
+    <div id="cmk"></div>
+    <div id="side" data-v="p">
+      <i class="sw big" id="swP" data-v="p"></i>
+      <canvas id="barV"></canvas>
+    </div>
+  </div>
+  <div id="bot">
+    <div id="bView" data-v="v">
+      <button class="dng" onclick="removeOv()">إزالة التعديلات</button>
+      <button class="ib ok big" onclick="applyEd()"><i data-i="check"></i></button>
+    </div>
+    <div id="pnP" data-v="p">
+      <div class="chips" style="justify-content:center">
+        <button class="chip" id="pb0" onclick="setPen('e')"><i data-i="eraser"></i> ممحاة</button>
+        <button class="chip" id="pb1" onclick="setPen('p',0.6)">رفيع</button>
+        <button class="chip" id="pb2" onclick="setPen('p',1.6)">وسط</button>
+        <button class="chip" id="pb3" onclick="setPen('p',4)">عريض</button>
+      </div>
+      <input type="range" id="penSize" min="0.3" max="8" step="0.1" oninput="ED.ps=parseFloat(this.value);setPen(ED.pen)" style="margin-top:12px">
+      <div class="mut" style="margin-top:6px;text-align:center">لإخفاء كتابة في الصورة ارسم فوقها بلون الورقة. الممحاة تمسح رسمك فقط.</div>
+    </div>
+    <div id="pnT" data-v="t">
+      <div id="clrRow" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <button class="ib sm" id="tgTc" onclick="setTg('tc')"><b>A</b><i class="sw" id="swTc"></i></button>
+        <button class="ib sm" id="tgBg" onclick="setTg('bg')">▣<i class="sw" id="swBg"></i></button>
+        <canvas id="barH"></canvas>
+      </div>
+      <textarea id="edText" rows="4" oninput="edChg()"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="sec" id="spBtn" style="flex:1" onclick="edSplit()"><i data-i="scissors"></i> فصل النص إلى جزئين</button><span id="spCtl" style="display:none;gap:6px"><button class="sec" onclick="edCut(-1)">▲</button><button class="sec" onclick="edCut(1)">▼</button></span></div>
+      <label style="margin-top:10px">شفافية الخلفية</label><input type="range" id="edOp" min="0" max="1" step="0.05" oninput="edChg()">
+      <label class="opt" style="margin-top:10px"><input type="checkbox" id="edUse" onchange="edUseChg()">إدراج النص داخل الصورة</label>
+      <label class="opt"><input type="checkbox" id="edCap">إرسال وصف الطلبية أسفل الصورة أيضاً</label>
+      <button class="sec" style="width:100%" onclick="edRegen()">إعادة كتابة النص من الطلبية</button>
+    </div>
+    <div id="bCrop" data-v="c">
+      <button class="ib ok big" onclick="setMode('view')"><i data-i="check"></i></button>
+      <span class="mut">اسحب زوايا الإطار أو حوافه</span>
+      <button class="ib big" onclick="cropNo()"><i data-i="x"></i></button>
+    </div>
+  </div>
+</div>
+<div id="st2" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--bd);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:8px;align-items:center"><span style="flex:1">الخطوة 2: أرسل النص تحت الصورة (نفس المحادثة)</span><button class="tg" id="st2b">إرسال النص</button><button class="x" onclick="$('st2').style.display='none'"><i data-i="x"></i></button></div>
+<div id="toast"></div>
+
+<script>
+var DB={"ph":["لافندر","احمد البياتي","الاميرات","احمد جاسم يوسف","احمد كاظم الفرحاني","حيدر علي مهاوي","التعاونية","الثقة","العناية","الفرقدين","المستقبل","المنار","النسر","زهراء نعمة عبدالحسين","غالب البعاج","غصن الزيتون","فدك","كبسولة","لؤلؤة الدواء","محمد عبدالجليل الموسوي","مريم عماد عبيس","زهراء عبدالامير العبيدي","الشعبية","احمد اياد الوحاش","الفي","علي امير حسن","سجى جابر محمد","علي ثامر جبار","هدى علي عبيس","منار علاء عبد العباس","نور الهدى نعيم كريم","ايمان فاهم عبد الحسين","الرهف","الينبوع","باقر ابراهيم علي","ايات عبد المحسن جبار","دعاء شاكر ال عليوي","علي راضي فالح","نورالزهراء جمعة النصيري","الريماس","اسراء كاظم","السلمى","التسنيم","البادية","علي عبد الحسن","القطب","البدير النموذجية","لأجلك","وليد خالد رحمن","الاسكان","النهرين","الوالدين","الحره","علي سلمان جواد","نور الهدى قحطان","رسل محمد عبد الكاظم","اصل الدواء","حنين فلاح الطريحي","وئام سلام رهيف","علي محمد لفته","الجسم السليم","الحارثية","العطاء","عالم الدواء","هند عبدالامير هادي","الجزيرة","الغيمة","افياء محمد جاسم","رياض فالح الجليحاوي","الاء سرحان عبد","الحدباء","الديرة","المراد","المشهد","النسيم","اليسر","اور","حسنين الاسدي","خالد لهمود ياسين","دعاء الكعبي","زينب عبدالزهرة الخفاجي","سرى علي الموسوي","قتيبة محمد صادق","ماجدة ناصر محسن","الميزان","نيريمان عثمان","اشم معن مهدي","الكوكب","الزهور","المدى","دعاء ناظم ذياب","ايمان كوز بدن","فاطمة فليح البولاني","الوحدة","علي حسن حبيب","المصباح","وصفتي","احسان السوداني","نرجس خضير هادي","احمد الطالقاني","احمد علي حسون","احمد مهدي العبيدي","الافنان","الايمان","الايمن","الحلة المركزية","الروعة","السراج المنير","السمو","الطوارئ","الفياض","الماسة","المدينة المنورة","النجاة","بلاط الشهداء","دار النجاة","دجلة العلمية","رفل مجيد الخالدي","ريام حسين المحنه","زينب محمد العبيدي","سارة عبدالحليم مجهول","ضحى صباح رمضان","فيض الكوثر","كلكامش","مدينتي","نجلاء الشباني","هدى رسول دوهان","الاء الاسدي","لمياء حمزة الجبوري","علاء عبد الحسين عودة","احمد ناظم","بنسلين","مصطفى صالح مهدي","الشفق","محمد خليل","هبة حسن خليبص","ايلاف حسين جهاد","الفاتنة","نوران صالح مهدي","الخيال","الشراع","الابهر","الوند","سارة ثامر","الحمزة النموذجية","بنين علي غالب","غدير زهير العمشاوي","شذى صالح مهدي","زيد كاظم حسن","حسين قاسم خلف","ساره علي ماشي","الحسام العلمية","الفيحاء","دوائك","سجاد كريم الجبري","غفران كريم الشيباوي","حسن فليح الخفاجي","هبة الله عبد الكريم","علي حسين الزبيدي","التراث","محمد رسول جبار","محمد سعدي عبد الامير","القلب","صادق جاسم وحيد","اكد","الافق","الجوري","السرور","انوار الغري","اوروك","شروق عبدالالة كاظم","عبدالكريم المعموري","حسام الفتلاوي","علي عبد الكريم صاحب","بسمة ماجد جابر","الوقاية","زهراء حمودي احمد","علياء سلمان خليل","البرهان","علا حسين طالب","حنان مالك العمري","الميادين","السدير","المحيط","بيت العلاج","جنات عدن","سر الحياة","نمارق","علي عبد السادة","حوراء رحيم","علي حسن العامري","كاظم كامل البديري","تقى هاتف","يشفين","السنية الدوائية","الصحة والعافية","تاج الدواء","رشا صباح عبدالرحمن","مهند الساعدي","رافد الصالح","علا عبدالاله عبيد","احمد كاظم عبد الساده","الرامي","السراي","صفا محمد منيثر","النحل","اماني ستار جابر","زينب حسين رشاد","القمة","احمد عبد الامير الكعبي","السفير","جنات النعيم","صفاء جلال عبدالصاحب","كرار جابر حسن","الشافعية","زهراء صالح","احسان حازم عبد","اريج حسام الخالدي","اسعد الجنابي","اضواء المدينة","الشام","الشامية","العربية","العنبر","المياسين","الهام العكيلي","الوردية","باسم محمد عواد","حسين علي حميد","حوراء قاسم سعيد","دارالشفاء","رسل حميد عداي","سارا رحمن الجنابي","علي ثائر حسن","منتظر اسكندر فليح","هالة معن غالب","وادي الرافدين","المجرة","علاء سالم القصير","باسم الجبوري","الياس","مستشفى الشامية","ايات محسن جعباز","حسين سعد الشمري","حسنين عبد الحسين","سرى كاظم هادي","مثنى محسن العابدي","الحرية","مهند صاحب الاسدي","مصطفى رياض جاسم","مصطفى حسين فخر الدين","افاطم قاسم باقر","الريادة","عبدالله ماجر ونلس","الرمال","الولاية","اليسار","تهاني ياس خضير","مصطفى محمد الفتلاوي","احمد الشيباني","عقيل حسون افندي","منى حميد","جابر سامي جابر","احمد بدر العيساوي","مصطفى جليل عبد السادة","زيد علي طاهر","الارجوان","هند مسلم","اريدو","الام والطفل","الان","بندول","البيت الطبي العلمية","الرند","الشاملة","الغيث","المسلة","الودق","الورود","الولادة","ام القرى","رنا سعد الركابي","المنزل","علاجك","وصفة الشفاء","لبنان","كناري","الهيبة","زحل","شفائكم","درة الخليج","النافورة","الضمان","ملاك ناصر حسين","وهج العروبه","السما","اللمار","هبة رزاق مهدي","احمد كريم الزيادي","سارة مؤيد العماري","الفراتين","النيزك","المطر","زيد شاكر الخفاجي","الفخر","غفران طالب","مسره محمد خليل","هاشم نصير الموسوي","امل كريم المعموري","الرحيق","زهراء سلمان جاسم","علي كريم الربيعي","هيثم الركابي","وفاء ناهي علوان","حكاية بغداد","الضاحية","حنين حاكم","فيروز الزيادي","مروة سالم شعلان","امل كريم حسوني","غفران عادل العابدي","رسل الرحمة","البستان","التطبيقية","الدولية","الضرغام","اللمسة الشافية","المتطورة","المميزة","الموسوعة الدوائية","الياقوت","دانية الخفاجي","كيوي","الجميرا","صيدلية ابيض","صفا عباس صيهود","الوتر","القطن","وفر","الشرقية","كرار حيدر هاتف","الاتحاد","الاجيال","منى عبد الرضا القرغولي","ايلاف احسان الصليخي","ليث محمد سعدون","الشموخ","الروح","المها","اليقين","سارة حسين الزبيدي","خالد وليد الكعبي","زين العابدين علي محمد","سيف","الغد","علي حيدر عبد زيد","المتحدة العلمية","ريام محمد حسن","الفصول الاربعة","الكندي","فراس الوائلي","نور ماجد الجنابي","هدى فايز الصالحي","البسمله","المشرق","التفاح الاخضر","حنين ساجد محمود","دعاء جواد كاظم البديري","الساقي","حيدر حسين عبدالزهرة","زهراء حمزة وناس","ربى معن الشيباني","النون","شجرة التوت","الزنبقة","القند","المينا","بابلون","ايسن","تعليم بغداد","دمشق","ازهر رزاق الكرعاوي","الزمرد","فاتن ابراهيم الرماحي","حي رمضان","نور المنتظر","زهراء غالب البديري","ايات امين","هدير ناظم شعلان","اللؤلؤة","مروة كاظم نعمان","العهود","دعاء عبد الكاظم","سجى جمال فاضل","الحكمة الدوائية","الفيروز","اليوم","سومر","مسلم خانس البركي","الساحة","البقاء","نور كاظم عبد زيد","نبأ محمد باقر","ريام كامل نجم","بتول كامل","النخوة","الترياق","فاطمه عزيز جار الله","علي صالح حسين","نور عبد الكاظم عبد زيد","الامير","البدوية","اوس الغانم","الهمام","ابن البيطار","ابن حيان","اسعد الزيدي","الاوس","البراق العلمية","الساعة","السلامة","الشفاء","الصافي","الصفوة","النرجس","النقاء","الوتين","الوطن","الياسر","ايناس ناصر حمد","حسين علي صاحب","دار الدواء","رسل مالك هادي","رغد جميل الحسني","زينة","سلامتك","عقيل الجنابي","كفاء العبودي","محاسن","مدار الساعة","ملاك الرحمة","ميسون العبادي","قرنفل","ابصار","ابن الهيثم","اسامة مالك الزبيدي","الاسعد","البقيع","الرئيسية","السبيل","السماح","السنبلة","بحر الدواء","بسام الزيادي","بيان صبر الزيادي","بيروت","دواكم","زمزم","سرى سالم شنيع","سندس","لميس عبدالجبار عبدالستار","مزايا","هديل عبد الحميد","هناء","وسام الجناحي","النوال","الشافي","الناقوس","النور","رؤى الحميداوي","رواء هادي عبود","زينب الطائي","زينب حامد الخزاعلي","الثغر","الجوهرة","اسراء جاسم الجبوري","الدلال","الركن الطبي","الضحى","اللين","المعراج","عباس جبار ظاهر","مهدي صالح عباس","اكرم البديري","التفاؤل","غزوان حسن دوحان","الازل","البراءة","علي محمد علي","بهاء محمود نوري","الاصيل","نبأ عزت الله","سيف الدين فراس","كرار حيدر","افراح كريم","عفك","الضفاف","بشرى رحمن حيذور","احمد عزيز حمود","النهج الدوائي","الدلة والفنجان","فاطمة عويز","اسماء باقر","الاء حسين الميالي","امير علي حميد","دار الحكمه","علي عمار حياوي","سرى عبدالهادي جاسم","غماس","هدى الخفاجي","اسيل محسن","علاء غسان مشكور","فرحان علوص كاظم","مطلك ادريس مطلك","كرار ريسان","جذع النخلة","زهراء عبد الكريم الحنابي","ساره نعمان الحسيني","مرتضى مازن ال شريف","علي مجبل حسين","براثا","ابشر","احمد حسين زغير","العسل","الناي","الهمم","كرار جاسم جبر","تل الورد","الحل الامثل","الرزان","ياسر محمد عزيز","اليرموك","ريام سمير جاسم","سارة كاظم الزبيدي","سلام العميشي","غفران علي الحيدري","لمى البديري","ماهر عبدالامير شناوة","محمد ضياء الكناني","محمد يحيى فالح","مخلد رحيم عبيس","الحرير","اطلس","الوسيم","وسام علاوي","الفضة","حيدر علي الموسوي","الثورة","فاطمة فاضل الغانمي","زينب علي السعيدي","رندة ناوي كليل","دواء الجنة","طيبة ثابت العصامي","الليان","رحاب حميد مهدي","الناحية","يحيى كريم جابر","لجين","ذوالفقار ناظم حميد"],"pr":[["Alvear Ginseng royal jelly","Desma"],["Alvear Junior royal jelly","Desma"],["Capsolin Revulsivo","Desma"],["Carbo yoghurt plus double strength - 30 tablets","Desma"],["Carboyoughurt Active - 30 tablets","Desma"],["CENTELLASE","Desma"],["Cerumenol Drop","Desma"],["Coryfin mucolitico 250 mg/5ml syrup","Desma"],["Coryfin Tosse Espettorante 3mg/ml syrup 200ml","Desma"],["Dedrogyl 15mg/100ml","Desma"],["Fomentil - 10 inhalation vapour tablets","Desma"],["Fulcin 500mg Tablet","Desma"],["Infloran Bio Kids - 7 oral vials. 10 ml","Desma"],["Infloran Bio Plus Tablets","Desma"],["Ironec folic","Desma"],["Kalinor","Desma"],["Leviogel 10 mg / g gel tube","Desma"],["Rino calyptol 15 mg ml nasal spray","Desma"],["Sterogyl 15 A","Desma"],["Sterogyl 15 H","Desma"],["Sterogyl Oral drops solution","Desma"],["ANAZOL SUSPENSION 200 MG /5 ML","JPI"],["ANAZOL TAB 500MG","JPI"],["ATORVA FCT 20 MG","JPI"],["FENAM SYRUP 120ML","JPI"],["GLUCARE TAB 500 MG","JPI"],["Glucare XR 750mg/30 Tab.ORG.Iraq","JPI"],["INFLACOX CAP 200 MG","JPI"],["LEVONIC TAB 500MG","JPI"],["Lorinex 0.5mg/ml Syrup 150ml Iraq","JPI"],["Megamox 156 Susp.ORG.100 ML","JPI"],["MEGAMOX 1G TAB/14 IRAQ","JPI"],["Megamox 312 mg Susp.100ml Iraq","JPI"],["Megamox 457 mg Susp.70 ml Iraq","JPI"],["Megamox 625 mg Tab. 20 Iraq","JPI"],["MEGAMOX ES 600MG SUSP. 100ML IRAQ","JPI"],["NEXUS CAP 20 MG","JPI"],["NEXUS CAP 40 MG","JPI"],["NOSTIFIX 0.5MG 8 TAB IRAQ","JPI"],["Oflam 50mg Pouch 10 Iraq","JPI"],["Paraxone Capsule/30 Iraq","JPI"],["PREGAB 150mg GEL BT/30","JPI"],["PREGAB 50mg BT/30","JPI"],["PREGAB 75 mg Gel BT/14","JPI"],["REMOX 500 MG CAP 500 MG","JPI"],["REMOX SUSPENSION 125 MG / 5 ML","JPI"],["REMOX SUSPENSION 250 MG / 5 ML","JPI"],["REPADERM GEL 0.01 40GM TUBE (1*1)","JPI"],["ROMIN SYRUP 120 ML","JPI"],["SUPERSTAT 20 MG B/30","JPI"],["UNAIRA 3G 1 SACHET IRAQ","JPI"],["XELON 15MG/5ML SYRUP (120ML) IRAQ","JPI"],["XELON TAB 5 MG","JPI"],["Xeractan 10mg CAP","JPI"],["Xeractan 20mg CAP","JPI"],["ZINIR 300MG CAP/10 IRAQ","JPI"],["ZINIR SUSPENSION 125 MG / 5 ML 40ML (1*1)","JPI"],["ZINIR SUSPENSION 125 MG / 5 ML 80ML (1*1)","JPI"],["Apobilen 2.5mg F.C Tab","Novalie Spain"],["Apobilen 5mg F.C Tab","Novalie Spain"],["Apple cider vinegar","Novalie Spain"],["Betanov 30 g","Novalie Spain"],["Ceflinov 750mg powder for IM/IV injection","Novalie Spain"],["Ceftazid 1G","Novalie Spain"],["Ceftriaxone Novalie 1G IM injection","Novalie Spain"],["Ceftriaxone Novalie 1G IV Injection","Novalie Spain"],["Danevon 8mg/4ml IM/IV solution","Novalie Spain"],["Diclinov 75mg/3ml IM solution","Novalie Spain"],["folic acid novalie 5mg Tablet","Novalie Spain"],["Fosfomicina Novalie 3g granules","Novalie Spain"],["Frunov 20mg/2ml IM/IV solution","Novalie Spain"],["Ginkgolie Plus","Novalie Spain"],["Hydrocortisone Novalie 10mg/g","Novalie Spain"],["Lactulose Novalie 667mg/ml syrup","Novalie Spain"],["lavocestine 200ml","Novalie Spain"],["Liglifev 2.5mg/1000mg F.C Tab","Novalie Spain"],["Liglifev 2.5mg/850mg F.C Tab","Novalie Spain"],["Macanov","Novalie Spain"],["Mecobalie 1mg FCT","Novalie Spain"],["Merovalie 1G Vial","Novalie Spain"],["Merovalie 500mg IV Vial","Novalie Spain"],["Nebivalie 5mg Tablet","Novalie Spain"],["Neurolie B-complex 6 IM ampoule","Novalie Spain"],["Nevons multivitamin gummy adult","Novalie Spain"],["Nova Carbo Plus 30 Caps","Novalie Spain"],["Nova Carbo Plus 60 Caps","Novalie Spain"],["Novarest Capsule","Novalie Spain"],["NovAspin 100mg G.R Tablet","Novalie Spain"],["Ondavalie 8mg/4ml IM/IV solution","Novalie Spain"],["Paramas 200mg/5ml syrup - 85ml","Novalie Spain"],["Paravas 200 Mg","Novalie Spain"],["Paravas 250mg suppositories","Novalie Spain"],["Popolie immunity vitamins + minerals","Novalie Spain"],["Popolie multivitamins + calcium","Novalie Spain"],["TIENALIE 500/500mg IV injection 20ml","Novalie Spain"],["Vinova","Novalie Spain"],["Vitamin B12","Novalie Spain"],["Zolenov 10mg g cream - 20g","Novalie Spain"],["Zolenov 10mg/ml Cutaneous solution 20ml","Novalie Spain"],["Atopic 0.1% ointment","Philadelphia"],["BEMO OINTMENT 15 GM","Philadelphia"],["Bemo Ointment 30 g","Philadelphia"],["Calamine Lotion 200 ml","Philadelphia"],["Clinaderm Topical solution","Philadelphia"],["Crotaphil - H cream","Philadelphia"],["Crotaphil Cream","Philadelphia"],["Dcol","Philadelphia"],["Gestophil 3x5 supp.","Philadelphia"],["Ibuphil Syrup","Philadelphia"],["Kenaphil Cream","Philadelphia"],["Mesone Cream","Philadelphia"],["Mesone Ointment","Philadelphia"],["Metroza 1% cream","Philadelphia"],["Metroza Gel","Philadelphia"],["Mycophil Oral suspension","Philadelphia"],["Orexon","Philadelphia"],["Panthophil Cream","Philadelphia"],["Panthophil gold Vitamin H.T","Philadelphia"],["Panthophil lotion","Philadelphia"],["Panthophil oil free moisturising Cream","Philadelphia"],["Panthophil Shampoo","Philadelphia"],["Panthophil Vitamin H.T","Philadelphia"],["Panthophil Wash 200ml","Philadelphia"],["Pelargos","Philadelphia"],["Philaquin 2% cream","Philadelphia"],["Philaquin Forte 4% cream","Philadelphia"],["Philax laxative Drops 15ml","Philadelphia"],["Resulen Vaginal Ovules 2x5","Philadelphia"],["Retrosin 4mg/g","Philadelphia"],["Scarmed plus","Philadelphia"],["Scarmed silicon gel 15g","Philadelphia"],["Sealar Cream 30g","Philadelphia"],["Uciderm - B Cream","Philadelphia"],["Uciderm Cream","Philadelphia"],["Uciderm Ointment","Philadelphia"],["Vitilase Cream 65 g","Philadelphia"],["Vocort cream 15 g (1)","Philadelphia"],["Xylophil 10% spray","Philadelphia"],["Xylophil Base","Philadelphia"],["Cifran","Sun Pharma"],["Cilanem 500 IV infusion","Sun Pharma"],["Diprovate","Sun Pharma"],["Enhancin 1g","Sun Pharma"],["Enhancin 156.25","Sun Pharma"],["Enhancin 312.5","Sun Pharma"],["Enhancin 375","Sun Pharma"],["Enhancin 625","Sun Pharma"],["Garlic Pearls 100 caps","Sun Pharma"],["Garlic Pearls 30caps","Sun Pharma"],["Garlic Plastic","Sun Pharma"],["Gynostatum 30g","Sun Pharma"],["Histac","Sun Pharma"],["Histac 150mg tab 2x10","Sun Pharma"],["Histac 150mg tab 3x10","Sun Pharma"],["Infectomycin 500mg Tab","Sun Pharma"],["Invoril - 10 mg","Sun Pharma"],["Irbesar H 150+12.5mg","Sun Pharma"],["Irbesar tablet 150mg","Sun Pharma"],["Irbesar tablet 300mg","Sun Pharma"],["Ketanov MD 10mg","Sun Pharma"],["Lovir 200mg","Sun Pharma"],["Pantocid 20 mg","Sun Pharma"],["Pantocid 40 mg","Sun Pharma"],["Pepfiz Lemon Flavour","Sun Pharma"],["Pepfiz Orange Flavour","Sun Pharma"],["Raciper 20mg","Sun Pharma"],["Raciper 40mg","Sun Pharma"],["Rancif 500mg Tab","Sun Pharma"],["Revital","Sun Pharma"],["Rodera 5mg","Sun Pharma"],["Roletra 10mg","Sun Pharma"],["Romilast 10mg","Sun Pharma"],["Romilast 5mg","Sun Pharma"],["Ropenem 1g IV injection","Sun Pharma"],["Roscillin 250mg","Sun Pharma"],["Rosuvas 10mg","Sun Pharma"],["Rosuvas 20mg","Sun Pharma"],["Rosuvas 40mg","Sun Pharma"],["Simvor 20mg","Sun Pharma"],["Sotret 20mg","Sun Pharma"],["Starval 160 mg","Sun Pharma"],["Starval 80mg","Sun Pharma"],["Volini 50g","Sun Pharma"],["Ruatine 40mg","United"],["Alfa-Porosis 70 mg Tab","United"],["Anginet 160mg","United"],["Anginet 80mg","United"],["Antagra 1000Mg F.C Tablets","United"],["Antagra 250Mg F.C Tablets","United"],["Antagra 500Mg F.C Tablets","United"],["Antagra 750Mg F.C Tablets","United"],["Antagra Oral Solution 100mg/ml 300 ml","United"],["Antagra XR 500mg E.R F.C Tablets","United"],["Atoxia 120mg","United"],["Atoxia 60mg F.C.T","United"],["Atoxia 90mg","United"],["Axepta 10Mg Capsules","United"],["Axepta 18mg Capsules","United"],["Axepta 25mg Capsules","United"],["Axepta 40mg Capsules","United"],["Azicure 200 Dry Suspension","United"],["Azicure 250mg cap","United"],["Azicure 500mg Tab","United"],["Boneto 30g ointment","United"],["Boneto baby 30 GM H","United"],["Candizol 2% oral gel","United"],["Cangin 50mg/vial powder for solution (IV infusion)","United"],["Clindacin 150 mg","United"],["Co-Anginet 160/12.5mg","United"],["Co-Anginet 160/25mg","United"],["Co-Anginet 80/12.5mg","United"],["Davlex 100mg tablet","United"],["Davlex 50mg tablet","United"],["Diabeten 5mg F.C Tab","United"],["Diabeten M 2.5/1000mg F.C Tab","United"],["Diabeten M 2.5/850mg F.C Tab","United"],["Diclofen 25mg","United"],["DICLOFEN 30 GM CREMOGEL","United"],["Elerax 25mg F.C Tablets","United"],["Elerax 50mg F.C Tablets","United"],["Epival 100 ml 200mg/5ml","United"],["Exofen 120mg","United"],["Exofen 180mg","United"],["Explat 75mg 30 F.C tabs","United"],["Ezaderm Cream","United"],["Fentex 250mg/5ml solution for IM/IV injection 10 vials","United"],["Floroxin 500 mg","United"],["Gardia 16mg","United"],["Gardia 8mg","United"],["Gardia Plus 16/12.5mg","United"],["Gardia Plus 8/12.5mg","United"],["Glimeryl 1mg tab","United"],["Glimeryl 2mg tab","United"],["Glimeryl 3mg tab","United"],["Glimeryl 4mg tab","United"],["Glimeryl M 2/500mg F/C tab","United"],["Gyno-Candizole 200 V.O","United"],["Gyno-Candizole 400 V.O","United"],["Hi Dee 10000 IU CAP","United"],["Hi Dee 2000 IU Oral drops","United"],["Hi Dee 5000 IU soft.g.c","United"],["Hi Dee 50000 IU","United"],["Inzide","United"],["Iris 100ml","United"],["Iris 5mg tablet","United"],["Kenzoprazol 40mg/Vial powder for solution (IV injection)","United"],["Klarihist 5mg/5ml Syrup","United"],["Klarihist tab 10mg","United"],["Lesonal 100ml oral solution","United"],["Lesonal 5mg","United"],["Lexar 10mg F.C Tab","United"],["Lexar 5mg F.C Tab","United"],["Longacef 1g I.V. Injection","United"],["Longacef 1g I.M. Injection","United"],["Losapil 100mg F.C","United"],["Losapil 50mg F.C","United"],["Lovira 250mg/Vial powder for solution (IV infusion)","United"],["Modrex 25mg Tablets","United"],["Neo Gaba 150mg 30 cap","United"],["Neo Gaba 150mg 50 caps","United"],["Neo Gaba 75 mg (14 Capsules)","United"],["Norax 400mg","United"],["Odran 4mg","United"],["Odran 8mg","United"],["Omisec 40mg/Vial powder for solution (IV infusion)","United"],["Osteo-Alfa 0.25 µg","United"],["Osteo-Alfa 1.0 µg","United"],["Oystercal-D","United"],["Pantoloc 40 mg E.C tab","United"],["Pantoloc 40 mg/vial Lyophilized powder for IV injection","United"],["Paquix 2.5mg F.C Tablets","United"],["Paquix 5mg F.C Tablets","United"],["Percepta 200mg Tablets","United"],["Percepta 50mg Tablets","United"],["Plagin 75mg F.C Tablets","United"],["Profilar Syrup","United"],["retalex 50mg/5ml solution for IV injection or infusion","United"],["Ribofan 12.5mg/50ml solution for IV infusion","United"],["Rimexa 50mg/5ml IV solution for injection","United"],["Rovaxar 10mg F.C Tab","United"],["Rovaxar 15mg F.C Tab","United"],["Ruatine 20mg","United"],["Ruxid 150mg","United"],["Ruxid 300mg","United"],["Scolta 10 f.c tablet","United"],["Scolta 20 f.c tablet","United"],["Scolta 40 f.c tablet","United"],["Senergy 10/160 F.C Tablet","United"],["Senergy 5/160 F.C Tablet","United"],["Senergy Plus 10/160/12.5 f.c tablet","United"],["Senergy Plus 5/160/12.5 f.c tablet","United"],["Senergy Plus 5/160/25 f.c tablet","United"],["Solix 30mg Capsule","United"],["Solix 60mg Capsule","United"],["Suraxim 400 mg","United"],["Tagbro 90mg F.C","United"],["Tango 20mg 1x4","United"],["TASKINE 400 MG 20 SOFTGELS","United"],["Taskine susp 100mg/5ml","United"],["Ticopex 200 mg /Vial powder for solution (IV,IM,IP injectio)","United"],["Toralac 10mg F.C Tablets","United"],["Toralac 20mg F.C Tablets","United"],["Tprizat 35mg MR Tablets","United"],["Uni- Cal 120 mg Capsule","United"],["Unicast 10","United"],["Unicast 4mg","United"],["Unicast 5mg","United"],["Unidox 100mg (1x10)","United"],["Uniflox 500 F.C Tablet","United"],["Unilexin 500mg","United"],["Unizole 150 Capsule","United"],["Vomiran 8mg/4ml solution for IV or IM injection","United"],["Xenamex 500mg/5ml solution for IV injection","United"],["Xitrol 10mg Tablets","United"],["Zorta 10mg tab","United"],["Zorta 15mg tab","United"],["Zorta Oral Solution 1mg/1ml 120 ml","United"]]};
+var PH=DB.ph.map(function(n){return{t:n}}),PR=DB.pr.map(function(a){return{t:a[0],c:a[1]}});
+function L(k){return load(k,[]).map(function(x){return{t:x}})}
+var cur=null, imgData='';
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(i){return document.getElementById(i)}
+var HT=null,H={on:false,p:0,d:0},FC=null,TS='',TD=0;
+function bubClose(){FC=null;if(HT){clearTimeout(HT.t);HT.e.remove();if(HT.k)HT.k.remove();if(HT.r)HT.r.remove();HT=null}}
+function vr(l,t,w,h){return{closest:function(){return true},getBoundingClientRect:function(){return{left:l,top:t,width:w,height:h,right:l+w,bottom:t+h}}}}
+function tip(el,txt,o){o=o||{};bubClose();var k=document.createElement('div');k.className='bubk';document.body.appendChild(k);
+  var b=document.createElement('div'),up=!!o.up;b.className='bub'+(o.pop?' pop':'')+(o.fix?' fix':'');
+  var t=document.createElement('div');t.textContent=txt;if(o.big)t.style.fontSize='20px';b.appendChild(t);
+  if(o.sub){var m=document.createElement('small');m.textContent=o.sub;b.appendChild(m)}
+  var g=document.createElement('button');g.type='button';g.className='gt'+(o.big?' big':'');g.textContent='فهمت';
+  g.onclick=function(e){e.stopPropagation();var f=o.ok;bubClose();if(f)f()};b.appendChild(g);
+  var hd={e:b,k:k,t:0};
+  if(o.pop||o.fix||!el){document.body.appendChild(b);HT=hd;return}
+  var fx=!!(el.closest&&el.closest('#ed')),W=document.documentElement.clientWidth,bw=Math.min(270,W-24);
+  b.style.width=bw+'px';b.style.visibility='hidden';if(fx)b.style.position='fixed';document.body.appendChild(b);
+  var r=el.getBoundingClientRect(),sy=fx?0:window.scrollY,x=Math.max(12,Math.min(W-bw-12,r.left+r.width/2-bw/2)),bh=b.offsetHeight,tu=r.top+sy-bh-14,td=r.bottom+sy+14;
+  if(fx){if(up&&tu<8)up=false;else if(!up&&td+bh>window.innerHeight-8&&tu>=8)up=true}else if(up&&tu<8)up=false;
+  if(up)b.classList.add('up');b.style.left=x+'px';b.style.top=(up?tu:td)+'px';
+  b.style.setProperty('--ax',Math.max(18,Math.min(bw-18,r.left+r.width/2-x))+'px');b.style.visibility='';
+  if(o.ring){var q=document.createElement('div');q.className='bubr';q.style.left=(r.left+window.scrollX-5)+'px';q.style.top=(r.top+sy-5)+'px';q.style.width=(r.width+10)+'px';q.style.height=(r.height+10)+'px';document.body.appendChild(q);hd.r=q}
+  HT=hd;if(!fx)b.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function hint(el,txt,up,fn){if(!el)return;tip(el,txt,{up:up,ok:fn})}
+function hintFix(txt,sub,fn){tip(null,txt,{fix:1,sub:sub,ok:fn})}
+function tipsOn(){return load('tips',true)!==false}
+function hPh(){if(!tipsOn()||!H.on||H.p||!$('pharm').value.trim())return;var d=document.querySelector('#dists .dn');if(!d||d.value.trim())return;H.p=1;setTimeout(function(){hint(d,'الآن اكتب اسم المذخر',true)},250)}
+function hDs(){if(!tipsOn()||!H.on||H.d)return;var d=document.querySelector('#dists .dn'),i=document.querySelector('#items .in');if(!d||!d.value.trim()||!i||i.value.trim())return;H.d=1;var ab=$('dists').nextElementSibling;setTimeout(function(){tip(ab,'اضغط على إضافة مذخر',{up:1,ok:function(){TS='dist';force([ab])}})},250)}
+function itemsDone(){if(!tipsOn())return;if(!collect().items.length){toast('أدخل المواد أولاً');return}
+  FC=null;TS='';var pen=document.querySelector('#thumbs .tb button:nth-child(2)'),el=pen||$('thumbs').previousElementSibling;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){if(pen)tip(pen,'اضغط على علامة القلم لتعديل النص داخل الأوردر',{up:1});else{H.wi=1;tip(el,'أضف صورة الأوردر أولاً، ثم اضغط على علامة القلم حتى ينسخ النص بالصورة',{up:1})}},450)}
+function hPen(){if(!tipsOn()||!H.on||!H.wi||HT)return;var pen=document.querySelector('#thumbs .tb button:nth-child(2)');if(!pen)return;H.wi=0;pen.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){tip(pen,'اضغط على علامة القلم لتعديل النص داخل الأوردر',{up:1})},450)}
+function hImg(){if(!tipsOn()||!H.on||H.img||$('pharm').value.trim())return;H.img=1;window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){tip($('pharm'),'اختار الصيدلية',{up:1,ok:function(){setTimeout(hPen,300)}})},500)}
+function hEd(){if(!tipsOn()||!H.on||H.ed)return;H.ed=1;setTimeout(function(){tip(null,'تگدر تلغي الرسائل التوضيحية من الإعدادات',{pop:1,ok:hWA})},300)}
+function hWA(){var w=document.querySelector('.acts .wa');if(!w||!H.on)return;w.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){if(H.on)tip(w,'جرب ترسلها واتساب',{up:1,ring:1})},500)}
+/* شرح إجباري: مذخر ← اسم المادة ← العدد ← البونص ← الصح */
+function force(a){a.push(document.querySelector('#form .top'));FC=a.filter(Boolean)}
+function fcBlock(e){if(!FC)return;var t=e.target;for(var i=0;i<FC.length;i++)if(FC[i].contains(t))return;if(e.cancelable)e.preventDefault();e.stopPropagation()}
+['click','mousedown','pointerdown','touchend'].forEach(function(ev){document.addEventListener(ev,fcBlock,{capture:true,passive:false})});
+function frow(){return document.querySelector('#items .row')}
+function hName(){if(!tipsOn()||!H.on)return;var r=frow();if(!r)return;var i=r.querySelector('.in');TS='';i.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){if(TS!=='')return;tip(i,'اكتب اسم المادة',{up:1,ok:function(){TS='name';force([r.querySelector('.rel'),r.querySelector('.iq')]);i.focus()}})},450)}
+function stQty(r){TS='qty';var q=r.querySelector('.iq');tip(q,'اكتب العدد',{up:1,ok:function(){force([q,r.querySelector('.ibn')]);q.focus()}})}
+function stBon(r){TS='bon';var b=r.querySelector('.ibn');tip(b,'اكتب البونص',{up:1,ok:function(){force([b,document.querySelector('.okc')]);b.focus()}})}
+function stChk(){TS='chk';var k=document.querySelector('.okc');if(!k)return;k.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){if(TS!=='chk')return;tip(k,'اضغط للمتابعة',{up:1,ok:function(){force([k])}})},450)}
+function hQty(e){var t=e.target;if(!tipsOn()||!H.on||!t.classList||!t.closest)return;var r=t.closest('.row');if(!r)return;var v=t.value.trim();
+  if(t.classList.contains('in')){
+    if(TS==='name'&&r===frow()&&v)stQty(r);
+    else if(TS===''&&!H.fb&&!H.d&&v&&r===frow()){H.fb=1;H.d=1;stQty(r)}}
+  else if(t.classList.contains('iq')){if(TS==='qty'&&v)stBon(r)}
+  else if(t.classList.contains('ibn')){if(TS==='bon'&&v)stChk()}}
+function hIn(e){var t=e.target;if(!tipsOn()||!H.on||!t.classList||!t.closest||!t.closest('.row'))return;
+  if((TS==='qty'&&t.classList.contains('iq'))||(TS==='bon'&&t.classList.contains('ibn'))){clearTimeout(TD);if(t.value.trim())TD=setTimeout(function(){hQty({target:t})},900)}}
+$('items').addEventListener('input',hIn);
+$('items').addEventListener('keydown',function(e){if(e.key==='Enter'&&FC&&e.target.blur)e.target.blur()});
+$('dists').nextElementSibling.addEventListener('click',function(){if(TS==='dist'){TS='';setTimeout(hName,350)}});
+/* شرح المحرر */
+function handleEl(){var c=$('cv'),b=TB&&TB[0];if(!b)return null;var r=c.getBoundingClientRect(),sx=r.width/c.width,sy=r.height/c.height;return vr(r.left+b.x*sx,r.top+b.y*sy,b.w*sx,b.h*sy)}
+function edTour(){if(!tipsOn()||!H.on||H.e)return;H.e=1;var tk=ED;
+  setTimeout(function(){if(ED!==tk)return;var h=handleEl();
+    function s2(){if(ED!==tk)return;tip($('tabP'),'هذا القلم للرسم فوق المادة الغير مرغوب فيها',{ok:s3})}
+    function s3(){if(ED!==tk)return;tip($('tabT'),'اضغط على علامة أء لتدخل إليها وتتعرف على كل تفاصيلها',{ok:function(){if(ED===tk)H.wt=1}})}
+    if(h)tip(h,'ضع إصبعين على النص واسحبهما لتكبيره وتصغيره وتدويره، والزوايا الوامضة تدلك على ذلك',{up:1,ok:s2});else s2()},500)}
+function edTxTour(){var tk=ED,i=0,S=[
+  ['tgDir','اتجاه النص: كل ضغطة تغيّر محاذاة النص (تلقائي، يمين، يسار)',0],
+  ['tgBgs','شكل الخلفية: مربع واحد للنص كله، أو خلفية ملاصقة لكل سطر',0],
+  ['tgTc','لون الكتابة: اضغط عليه ثم اختر اللون من شريط الألوان',1],
+  ['tgBg','لون خلفية النص: اضغط عليه ثم اختر اللون من شريط الألوان',1],
+  ['barH','شريط الألوان: اضغط عليه أو اسحب لاختيار اللون',1],
+  ['edText','هنا تعدّل النص الظاهر على الصورة',1],
+  ['spBtn','فصل النص إلى جزئين لتحريك كل جزء لوحده، وأزرار ▲ ▼ تحدد مكان الفصل',1],
+  ['edOp','شفافية الخلفية: اسحب المؤشر لتغيير وضوح خلفية النص',1],
+  ['edUse','إدراج النص داخل الصورة: ألغِ العلامة إذا لا تريد النص على الصورة',1],
+  ['edCap','إرسال وصف الطلبية أسفل الصورة أيضاً: فعّلها إذا تريد الوصف مع الصورة',1],
+  ['edRegen','إعادة كتابة النص من الطلبية: يرجع النص الأصلي ويلغي تعديلاتك عليه',1]];
+  function nx(){if(ED!==tk)return;if(i>=S.length)return fin();var s=S[i++],el=$(s[0]);
+    if(s[0]=='edUse'||s[0]=='edCap')el=el.parentNode;
+    if(s[0]=='barV'){var r=el.getBoundingClientRect();el=vr(r.left,r.top+r.height/2-10,r.width,20)}else el.scrollIntoView({block:'nearest'});
+    tip(el,s[1],{up:s[2],ok:nx})}
+  function fin(){tip(null,'هذه كل تفاصيل علامة أء',{pop:1,big:1,ok:function(){if(ED!==tk)return;setMode('view');setTimeout(crp,300)}})}
+  function crp(){if(ED!==tk)return;tip($('tabC'),'علامة تغيير حجم الصورة: اضغط عليها ثم اسحب زوايا الإطار أو حوافه لقص الصورة وتصغيرها',{ok:function(){setTimeout(chk,200)}})}
+  function chk(){if(ED!==tk)return;tip(document.querySelector('#bView .ib.ok'),'اضغط على علامة الصح لحفظ التعديلات',{up:1})}
+  setTimeout(nx,350)}
+function tipsUI(){var on=tipsOn();$('tipsTx').textContent=on?'إلغاء الشرح التوضيحي':'تفعيل الشرح التوضيحي';document.querySelectorAll('.okc').forEach(function(b){b.parentNode.style.display=on?'':'none'});if(!on)bubClose()}
+function tipsTg(){save('tips',!tipsOn());tipsUI();toast(tipsOn()?'تم تفعيل الشرح التوضيحي':'تم إلغاء الشرح التوضيحي')}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none'},2600)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* الاقتراحات */
+function nz(s){return String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A').replace(/\s+/g,' ').trim()}
+function bg(s){var a={};s=' '+s+' ';for(var i=0;i<s.length-1;i++)a[s.substr(i,2)]=1;return a}
+function dice(a,b){var x=bg(a),y=bg(b),n=0,c=0,d=0,k;for(k in x){c++;if(y[k])n++}for(k in y)d++;return 2*n/(c+d||1)}
+function rank(list,q){q=nz(q);var tk=q.split(' '),out=[];
+  list.forEach(function(it){var n=it.k||(it.k=nz(it.t)),sc;
+    if(n.indexOf(q)===0)sc=0;else if(n.indexOf(q)>0)sc=1;
+    else if(tk.every(function(t){return n.indexOf(t)>=0}))sc=2;
+    else{var d=dice(q,n.substr(0,q.length+2));if(d>=0.5)sc=3+(1-d);else return}
+    out.push([sc,it])});
+  out.sort(function(a,b){return a[0]-b[0]});return out.slice(0,8).map(function(x){return x[1]})}
+var PHL=[],PRL=[];
+function loadLists(){PHL=load('lst_ph',null);if(!PHL){PHL=DB.ph.slice();load('sug_pharm',[]).forEach(function(x){if(PHL.indexOf(x)<0)PHL.push(x)});save('lst_ph',PHL)}
+  PRL=load('lst_pr',null);if(!PRL){PRL=DB.pr.map(function(a){return a.slice()});load('sug_item',[]).forEach(function(x){learnPrIn(x)});save('lst_pr',PRL)}
+  rebuildSug()}
+function rebuildSug(){PH=PHL.map(function(n){return{t:n}});PR=PRL.map(function(a){return{t:a[0],c:a[1]}})}
+function addPh(n){n=(n||'').trim();if(!n)return;var z=nz(n);if(PHL.some(function(x){return nz(x)==z}))return;PHL.unshift(n);save('lst_ph',PHL);rebuildSug()}
+function learnPrIn(n){n=(n||'').trim();if(!n)return false;var z=nz(n);if(PRL.some(function(a){return nz(a[0])==z||nz(a[0]+' -'+a[1])==z}))return false;PRL.unshift([n,'']);return true}
+function learnPr(n){if(learnPrIn(n)){save('lst_pr',PRL);rebuildSug()}}
+function ask(msg,cb){$('dmsg').textContent=msg;$('dlg').classList.remove('hide');$('dok').onclick=function(){dclose();cb()}}
+function dclose(){$('dlg').classList.add('hide')}
+function mgData(k){return k=='ph'?PHL:PRL}
+function mgSave(k){save(k=='ph'?'lst_ph':'lst_pr',mgData(k));rebuildSug()}
+function mgRender(k){var L=mgData(k),q=nz($(k+'Q').value),box=$(k+'List'),idx=[];box.innerHTML='';
+  L.forEach(function(x,i){var t=k=='ph'?x:x[0]+' '+x[1];if(!q||nz(t).indexOf(q)>=0)idx.push(i)});
+  $(k+'Cnt').textContent=idx.length+' من '+L.length+(idx.length>SHOWN[k]?' · المعروض '+SHOWN[k]:'');
+  mgBar(k,idx);idx.slice(0,SHOWN[k]).forEach(function(i){box.appendChild(mgRow(k,i))});
+  if(idx.length>SHOWN[k]){var m=document.createElement('button');m.className='sec';m.style.cssText='width:100%;margin-top:8px';m.textContent='عرض المزيد ('+(idx.length-SHOWN[k])+' متبقي)';m.onclick=function(){SHOWN[k]+=60;mgRender(k)};box.appendChild(m)}}
+function mgBtn(t,fn,c){var b=document.createElement('button');b.className='x';b.innerHTML=ICO[t]?ic(t):t;if(c)b.style.color=c;b.onclick=fn;return b}
+var SHOWN={ph:60,pr:60};
+function mgQ(k){SHOWN[k]=60;mgRender(k)}
+async function inflateRaw(u8){var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+function unzip(buf){var u=new Uint8Array(buf),dv=new DataView(buf),files={},e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 1;
+  var n=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true);
+  for(var i=0;i<n;i++){var nl=dv.getUint16(off+28,true),xl=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);
+    files[new TextDecoder().decode(u.subarray(off+46,off+46+nl))]={m:dv.getUint16(off+10,true),c:dv.getUint32(off+20,true),o:dv.getUint32(off+42,true)};off+=46+nl+xl+cl}
+  return{u:u,dv:dv,files:files}}
+async function zget(z,name){var f=z.files[name];if(!f)return null;var o=f.o,nl=z.dv.getUint16(o+26,true),xl=z.dv.getUint16(o+28,true),d=z.u.subarray(o+30+nl+xl,o+30+nl+xl+f.c);return f.m==0?d:await inflateRaw(d)}
+function xmlDoc(u8){return new DOMParser().parseFromString(new TextDecoder().decode(u8),'application/xml')}
+function colIdx(r){var m=/^([A-Z]+)/.exec(r),n=0;if(!m)return 0;for(var i=0;i<m[1].length;i++)n=n*26+m[1].charCodeAt(i)-64;return n-1}
+function allT(el){return [].map.call(el.getElementsByTagName('t'),function(t){return t.textContent}).join('')}
+async function xlsxRows(buf){var z=unzip(buf),ss=[],sd=await zget(z,'xl/sharedStrings.xml');
+  if(sd)[].forEach.call(xmlDoc(sd).getElementsByTagName('si'),function(si){ss.push(allT(si))});
+  var nm=Object.keys(z.files).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k)}).sort()[0],sh=await zget(z,nm),rows=[];
+  [].forEach.call(xmlDoc(sh).getElementsByTagName('row'),function(r){var a=[];
+    [].forEach.call(r.getElementsByTagName('c'),function(c){var t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],val='';
+      if(t=='s')val=v?ss[+v.textContent]:'';else if(t=='inlineStr')val=allT(c);else val=v?v.textContent:'';a[colIdx(c.getAttribute('r')||'A1')]=val});
+    rows.push(a)});return rows}
+function csvRows(t){var rows=[],row=[],c='',q=false,d=t.indexOf('\t')>=0?'\t':(t.indexOf(';')>=0&&t.indexOf(',')<0?';':',');t=t.replace(/^\uFEFF/,'');
+  for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch=='"')q=true;else if(ch==d){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);rows.push(row);row=[];c=''}else c+=ch}
+  if(c||row.length){row.push(c);rows.push(row)}return rows}
+async function mgImport(k,inp){var f=inp.files[0];inp.value='';if(!f)return;
+  try{var rows=/\.csv$/i.test(f.name)?csvRows(await f.text()):await xlsxRows(await f.arrayBuffer());
+    var L=mgData(k),seen={},add=0,dup=0;
+    L.forEach(function(x){seen[k=='ph'?nz(x):nz(x[0])+'|'+nz(x[1])]=1});
+    rows.forEach(function(r){var a=String(r[0]==null?'':r[0]).trim(),b=String(r[1]==null?'':r[1]).trim();
+      if(!a||/^(pharmacy|product name|name|company|الصيدلية|اسم الصيدلية|المادة|اسم المادة|الاسم)$/i.test(a)||/^(مثال|example)/i.test(a))return;
+      var key=k=='ph'?nz(a):nz(a)+'|'+nz(b);if(seen[key]){dup++;return}seen[key]=1;add++;L.push(k=='ph'?a:[a,b])});
+    mgSave(k);$(k+'Q').value='';SHOWN[k]=60;mgRender(k);toast('تمت إضافة '+add+(dup?' وتجاوز '+dup+' مكرر':'')+' ✅')}
+  catch(e){toast(window.DecompressionStream?'تعذر قراءة الملف، تأكد أنه xlsx أو csv':'المتصفح لا يدعم قراءة xlsx، استخدم csv أو حدّث المتصفح')}}
+function crc32(u){var t=crc32.t;if(!t){t=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c=-1;for(var i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0}
+function zipStore(files){var enc=new TextEncoder(),parts=[],cen=[],off=0;
+  files.forEach(function(f){var n=enc.encode(f[0]),d=enc.encode(f[1]),crc=crc32(d),lh=new Uint8Array(30+n.length),v=new DataView(lh.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);lh.set(n,30);parts.push(lh,d);
+    var ch=new Uint8Array(46+n.length),w=new DataView(ch.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint32(16,crc,true);w.setUint32(20,d.length,true);w.setUint32(24,d.length,true);w.setUint16(28,n.length,true);w.setUint32(42,off,true);ch.set(n,46);cen.push(ch);off+=lh.length+d.length});
+  var cs=cen.reduce(function(a,b){return a+b.length},0),end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cen,[end]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsxBlob(rows){var H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',R=N+'officeDocument/2006/relationships';
+  var sheet=H+'<worksheet xmlns="'+N+'spreadsheetml/2006/main"><sheetData>'+rows.map(function(r,i){return'<row r="'+(i+1)+'">'+r.map(function(v,j){return'<c r="'+'AB'[j]+(i+1)+'" t="inlineStr"><is><t>'+esc(v)+'</t></is></c>'}).join('')+'</row>'}).join('')+'</sheetData></worksheet>';
+  return zipStore([['[Content_Types].xml',H+'<Types xmlns="'+N+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ['_rels/.rels',H+'<Relationships xmlns="'+N+'package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',H+'<workbook xmlns="'+N+'spreadsheetml/2006/main" xmlns:r="'+R+'"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+N+'package/2006/relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',sheet]])}
+function dlTemplate(k){var rows=k=='ph'?[['Pharmacy'],['مثال: صيدلية الأمل'],['مثال: صيدلية النور']]:[['Product Name','Company'],['Example Product 500mg','United'],['Example Syrup 100ml','Desma']];
+  var b=xlsxBlob(rows),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=k=='ph'?'template_pharmacies.xlsx':'template_products.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},8000);toast('تم تنزيل النموذج 📄')}
+var ICO={
+info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+pkg:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+sun:'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+check:'<polyline points="20 6 9 17 4 12"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+list:'<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
+smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+cross:'<rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+pill:'<path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>',
+chev:'<polyline points="15 18 9 12 15 6"/>',
+undo:'<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+checksq:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+eraser:'<path d="M20 20H8L3.5 15.5a1.4 1.4 0 0 1 0-2L13.5 3.5a1.4 1.4 0 0 1 2 0L20.5 8.5a1.4 1.4 0 0 1 0 2L11 20"/>',
+heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'}
+function hydrate(root){(root||document).querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=ic(e.getAttribute('data-i'))})}
+function g1(v){v=(v||'').trim();if(!v)return '';try{if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(v)[Symbol.iterator]().next();if(it.value)return it.value.segment}}catch(e){}return Array.from(v)[0]}
+var EMJ=[['وجوه','😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 😉 😍 🥰 😘 😎 🤩 🥳 😏 🤔 😐 😴 😢 😭 😡 😱 🙏 👍 👎 👌 ✌️ 🤝 👏 💪 👋 👉 👈 👆 👇 ❤️ 🧡 💛 💚 💙 💜 🖤 💔'],
+['طبي','🏥 💊 💉 🩺 🩹 🧪 🧬 🌡️ ⚕️ 🩸 😷 🦷 🧴 🧼 🪥 🚑 ➕ ✚ 🔬 🧫'],
+['أماكن','🏢 🏬 🏪 🏭 🏠 🏦 🚚 🚛 🚐 🚗 🏍️ 📍 📌 🗺️ 🧭 ✈️ 🛒 🛍️'],
+['أغراض','📦 📋 📝 📄 📑 📎 🗂️ 📁 📅 🗓️ 🕒 ⏰ ⏳ ✏️ 🖊️ 📞 📱 💬 📢 🔔 🔑 💰 💵 🧾 🏷️ 🎁 🔗 ✍️ 👥 👤 🧑‍⚕️'],
+['طعام','🍎 🍌 🍇 🍉 🍊 🍋 🍓 🥕 🍞 🍕 🍔 🍗 🥤 ☕ 🍵 🍫 🍬 🍰 💧'],
+['رموز','✅ ☑️ ❌ ⚠️ ❗ ❓ ⭐ 🌟 ✨ 🔥 💥 🔹 🔸 🔷 🔶 🔴 🟢 🔵 🟡 ⚪ ⚫ ▪️ ▫️ ◾ • ➡️ ⬅️ ⬆️ ⬇️ 🔝 🆗 🆕 🆓 ♻️ 💯 ➖ ✔️']];
+function emPick(cb){var o=document.createElement('div');o.id='emPk';var sh=document.createElement('div');sh.className='sh';
+  var tb=document.createElement('div');tb.className='emtabs';var gr=document.createElement('div');gr.className='emgrid';
+  function show(i){[].forEach.call(tb.children,function(b,k){b.classList.toggle('on',k==i)});gr.innerHTML='';gr.scrollTop=0;EMJ[i][1].split(' ').forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e;b.onclick=function(){o.remove();cb(e)};gr.appendChild(b)})}
+  EMJ.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c[0];b.onclick=function(){show(i)};tb.appendChild(b)});
+  sh.appendChild(tb);sh.appendChild(gr);o.appendChild(sh);o.onclick=function(e){if(e.target==o)o.remove()};document.body.appendChild(o);show(0)}
+function emInput(cb){var b=document.createElement('button');b.type='button';b.className='chip emi';b.textContent='＋';b.setAttribute('aria-label','إضافة إيموجي');b.onclick=function(){emPick(cb)};return b}
+var MODE={ph:false,pr:false},SEL={ph:{},pr:{}};
+function mgBar(k,idx){var b=$(k+'Bar');b.innerHTML='';
+  function bt(t,c,fn){var e=document.createElement('button');e.className=c;e.innerHTML=t;e.style.padding='9px 12px';e.onclick=fn;b.appendChild(e)}
+  bt(MODE[k]?'إلغاء التحديد':ic('checksq')+' تحديد متعدد','sec',function(){MODE[k]=!MODE[k];SEL[k]={};mgRender(k)});
+  if(!MODE[k])return;
+  var n=Object.keys(SEL[k]).length;
+  bt('تحديد الكل ('+idx.length+')','sec',function(){idx.forEach(function(i){SEL[k][i]=true});mgRender(k)});
+  bt(ic('trash')+' حذف المحدد ('+n+')','dng',function(){if(!n){toast('حدد عنصراً واحداً على الأقل');return}
+    ask('حذف '+n+' عنصر نهائياً؟',function(){var L=mgData(k),del=SEL[k],keep=L.filter(function(x,i){return !del[i]});L.length=0;keep.forEach(function(x){L.push(x)});SEL[k]={};MODE[k]=false;mgSave(k);mgRender(k);toast('تم حذف '+n+' نهائياً 🗑')})})}
+function mgRow(k,i){var L=mgData(k),x=L[i],r=document.createElement('div');r.className='row';
+  var txt=k=='ph'?x:(x[1]?x[0]+' — '+x[1]:x[0]);
+  if(MODE[k]){var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!SEL[k][i];cb.style.cssText='width:24px;height:24px;flex:none';
+    var l2=document.createElement('div');l2.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';l2.textContent=txt;
+    function tg(){if(SEL[k][i])delete SEL[k][i];else SEL[k][i]=true;mgRender(k)}
+    cb.onchange=tg;l2.onclick=tg;r.appendChild(cb);r.appendChild(l2);return r}
+  var l=document.createElement('div');l.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';l.textContent=txt;r.appendChild(l);
+  r.appendChild(mgBtn('edit',function(){mgEdit(k,i,r)},'var(--pri)'));
+  r.appendChild(mgBtn('trash',function(){ask('حذف «'+(k=='ph'?x:x[0])+'» نهائياً؟',function(){var j=L.indexOf(x);if(j>=0)L.splice(j,1);mgSave(k);mgRender(k);toast('تم الحذف نهائياً 🗑')})}));return r}
+function mgEdit(k,i,r){var L=mgData(k),x=L[i],a=document.createElement('input'),b=null;r.innerHTML='';a.value=k=='ph'?x:x[0];r.appendChild(a);
+  if(k=='pr'){b=document.createElement('input');b.value=x[1];b.placeholder='الشركة';b.style.width='110px';b.style.flex='none';r.appendChild(b)}
+  r.appendChild(mgBtn('check',function(){var v=a.value.trim();if(!v)return;L[i]=k=='ph'?v:[v,b.value.trim()];mgSave(k);mgRender(k);toast('تم الحفظ ✅')},'var(--pri)'));
+  r.appendChild(mgBtn('x',function(){mgRender(k)}))}
+function mgAdd(k){var v=$(k+'New').value.trim();if(!v)return;if(k=='ph')PHL.unshift(v);else PRL.unshift([v,$('prCo').value.trim()]);$(k+'New').value='';if(k=='pr')$('prCo').value='';mgSave(k);$(k+'Q').value='';mgRender(k);toast('تمت الإضافة ✅')}
+function adSet(k,o){$(k+'Add').classList.toggle('hide',!o);$(k+'Tg').textContent=(k=='ph'?'＋ إضافة صيدلية ':'＋ إضافة مادة ')+(o?'▴':'▾')}
+function tgAdd(k){var o=$(k+'Add').classList.contains('hide');adSet(k,o);if(o)$(k+'New').focus()}
+function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t=='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function applyTheme(){var t=load('theme','light');if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');$('thBtn').innerHTML=ic(isDark()?'sun':'moon')}
+function toggleTheme(){save('theme',isDark()?'light':'dark');applyTheme()}
+function suggest(inp,src,min){
+  var box=document.createElement('div');box.className='sug';box.style.display='none';
+  inp.parentNode.appendChild(box);
+  inp.addEventListener('input',function(){
+    var q=inp.value.trim();box.innerHTML='';
+    if(q.length<min){box.style.display='none';return}
+    var m=rank(src(),q);
+    if(!m.length){box.style.display='none';return}
+    m.forEach(function(it){var s=it.c?it.t+' -'+it.c:it.t;var d=document.createElement('div');d.textContent=it.t;if(it.c){var sp=document.createElement('span');sp.className='mut';sp.textContent=' \u2014 '+it.c;d.appendChild(sp)}
+      d.addEventListener('mousedown',function(e){e.preventDefault();inp.value=s;box.style.display='none';inp.dispatchEvent(new Event('picked',{bubbles:true}))});
+      var tp=null,mv=false;
+      d.addEventListener('touchstart',function(e){var t=e.touches[0];tp=[t.clientX,t.clientY];mv=false},{passive:true});
+      d.addEventListener('touchmove',function(e){if(!tp)return;var t=e.touches[0];if(Math.abs(t.clientX-tp[0])>8||Math.abs(t.clientY-tp[1])>8)mv=true},{passive:true});
+      d.addEventListener('touchend',function(e){if(!mv&&tp&&e.cancelable){e.preventDefault();inp.value=s;box.style.display='none';inp.dispatchEvent(new Event('picked',{bubbles:true}))}tp=null});
+      box.appendChild(d)});
+    box.style.display='block';
+  });
+  inp.addEventListener('blur',function(){setTimeout(function(){box.style.display='none'},150)});
+}
+function remember(key,val){val=val.trim();if(!val)return;var l=load(key,[]);
+  if(l.map(function(s){return s.toLowerCase()}).indexOf(val.toLowerCase())<0){l.unshift(val);save(key,l.slice(0,500))}}
+
+/* الصفوف */
+function addDist(v){var r=document.createElement('div');r.className='row';
+  r.innerHTML='<div class="rel"><input class="dn" placeholder="اسم المذخر" autocomplete="off"></div><button class="x" onclick="rm(this)"><i data-i="x"></i></button>';
+  hydrate(r);$('dists').appendChild(r);var i=r.querySelector('input');i.value=v||'';suggest(i,function(){return L('sug_dist')},2)}
+function bxUpd(r){var ib=r.querySelector('.ibn'),g=r.querySelector('.pg');g.firstChild.textContent=ib.value;g.style.display=ib.value.trim()?'flex':'none';var qv=r.querySelector('.iq').value.trim(),q=parseFloat(qv),p=parseFloat(r.querySelector('.ibn').value),b=r.querySelector('.bxl');
+  if(q>0&&p>0){var e=Math.floor(q*p/100);b.innerHTML='<bdi dir="ltr">'+esc(qv)+' +'+e+'</bdi> · الإجمالي <bdi dir="ltr">'+(q+e)+'</bdi>';b.style.display='block'}else b.style.display='none'}
+function addItem(n,q,bp){var r=document.createElement('div');r.className='row';
+  r.innerHTML='<div class="rel"><input class="in" placeholder="اسم المادة (أول 3 أحرف)" autocomplete="off"></div><input class="qty iq" inputmode="numeric" placeholder="العدد"><div class="pw"><input class="qty ibn" inputmode="decimal" placeholder="%" dir="ltr"><span class="pg"><span></span>%</span></div><button class="x" onclick="rm(this)"><i data-i="x"></i></button><div class="bxl"></div>';
+  hydrate(r);$('items').appendChild(r);var i=r.querySelector('.in');i.value=n||'';r.querySelector('.iq').value=q||'';r.querySelector('.ibn').value=bp||'';suggest(i,function(){return PR},3);var up=function(){bxUpd(r)};r.querySelector('.iq').addEventListener('input',up);r.querySelector('.ibn').addEventListener('input',up);up()}
+function rm(b){var p=b.parentNode,c=p.parentNode;if(c.children.length>1)p.remove();else p.querySelectorAll('input').forEach(function(i){i.value=''})}
+
+/* الصورة */
+var IMGS=[],EI=0,PVI=-1;
+function mk(img,ov,im){var it={img:img,ov:ov||null,im:im||null};Object.defineProperty(it,'el',{value:null,writable:true,enumerable:false});var e=new Image();e.onload=function(){it.el=e;showImg()};e.src=img;return it}
+function pickImg(f){var files=[].slice.call(f.files);f.value='';files.forEach(function(file){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+  var s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  IMGS.push(mk(c.toDataURL('image/jpeg',0.8)));showImg();hImg();setTimeout(hPen,900)};im.src=rd.result};rd.readAsDataURL(file)})}
+function showImg(){var ib=$('imgBtn');if(ib){ib.classList.toggle('calm',IMGS.length>0);$('imgBtnT').textContent=IMGS.length?'إضافة صورة أخرى':'اختيار صورة الأوردر'}var t=$('thumbs');t.innerHTML='';var o=collect();IMGS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='thumb';var im=document.createElement('img');im.src=(it.ov||it.im)&&it.el?composed(o,it):it.img;d.appendChild(im);
+  var b=document.createElement('div');b.className='tb';
+  [['eye',function(){pvOpen(i)}],['edit',function(){editImg(i)}],['x',function(){delImg(i)}]].forEach(function(a){var bt=document.createElement('button');bt.innerHTML=ic(a[0]);bt.onclick=a[1];b.appendChild(bt)});
+  d.appendChild(b);t.appendChild(d)})}
+function clearImg(){IMGS=[];showImg()}
+function delImg(i){IMGS.splice(i,1);showImg()}
+function editImg(i){var it=IMGS[i];if(!it.el){toast('انتظر لحظة ثم أعد المحاولة');return}EI=i;baseImg=it.el;OV=it.ov;IM=it.im;openEd()}
+function pvShow(d){$('pvImg').src=d;$('pvBox').classList.remove('hide');var m=PVI>=0&&IMGS.length>1;$('pvPrev').style.display=m?'':'none';$('pvNext').style.display=m?'':'none'}
+function pvOpen(i){var it=IMGS[i];PVI=i;pvShow(it.el?composed(collect(),it):it.img)}
+function pvNav(d){if(PVI<0)return;PVI=(PVI+d+IMGS.length)%IMGS.length;pvOpen(PVI)}
+function pvClose(){$('pvBox').classList.add('hide');PVI=-1}
+function pvEd(){var tmp={img:'x',el:baseImg,ov:ED.use?ED.t:null,im:{cr:ED.cr,strokes:ED.strokes}};PVI=-1;pvShow(composed(collect(),tmp))}
+function dataToFile(d,name){var a=d.split(','),b=atob(a[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return new File([u],name||'order.jpg',{type:'image/jpeg'})}
+
+/* الطلبية */
+function collect(){
+  return{id:cur&&cur.id||Date.now(),date:new Date().toISOString(),pharm:$('pharm').value.trim(),coop:$('coop').value.trim(),
+    dists:[].map.call(document.querySelectorAll('.dn'),function(i){return i.value.trim()}).filter(Boolean),
+    items:[].map.call(document.querySelectorAll('#items .row'),function(r){return{n:r.querySelector('.in').value.trim(),q:r.querySelector('.iq').value.trim(),b:r.querySelector('.ibn').value.trim()}}).filter(function(x){return x.n}),
+    note:$('note').value.trim(),imgs:IMGS}}
+function valid(o){if(!o.pharm){toast('اكتب اسم الصيدلية');return false}if(!o.items.length){toast('أضف مادة واحدة على الأقل');return false}return true}
+function learn(o){addPh(o.pharm);o.dists.forEach(function(d){remember('sug_dist',d)});o.items.forEach(function(i){learnPr(i.n)})}
+var STY={bold:['عريض','*','font-weight:700'],italic:['مائل','_','font-style:italic'],strike:['يتوسطه خط','~','text-decoration:line-through'],mono:['خط ثابت','```','font-family:monospace'],none:['عادي','','']};
+var NUM={num:'1.',enum:'1️⃣',dot:'•',check:'✅',blue:'🔹',pill:'💊',star:'⭐'};
+function numStr(k,i,c){if(k=='custom')return(c||'•')+' ';if(k=='num')return (i+1)+'. ';if(k=='enum')return String(i+1).split('').map(function(d){return d+'\uFE0F\u20E3'}).join('')+' ';return NUM[k]+' '}
+var EMO={pharm:['الصيدلية',['🏥','💊','🏪','⚕️']],dist:['المذخر',['🏢','🚚','🏭','📍']],items:['المواد',['📦','💊','📋','🛍️']],note:['الملاحظة',['📝','💬','⚠️','📌']],coop:['بالتعاون مع',['🤝','👥','🔗','✍️']],date:['التاريخ',['📅','🕒','🗓️','⏰']]};
+function getSt(){var s=load('st',{}),em={};for(var k in EMO)em[k]=(s.em&&s.em[k]!=null)?s.em[k]:EMO[k][1][0];var d=s.style||(s.bold===false?'none':'bold'),sty={};['pharm','dist','items','note'].forEach(function(k){sty[k]=(s.sty&&s.sty[k])||d});return{numc:s.numc||'',num:s.num||'num',sty:sty,emoji:s.emoji!==false,date:s.date!==false,em:em}}
+function setOpt(k,v){var s=getSt();s[k]=v;save('st',s);renderSet()}
+function setSty(k,v){var s=getSt();s.sty[k]=v;save('st',s);renderSet()}
+function setEm(k,v){var s=getSt();s.em[k]=v;save('st',s);renderSet()}
+function chip(t,on,fn,sty){var b=document.createElement('button');b.className='chip'+(on?' on':'');b.textContent=t;if(sty)b.style.cssText=sty;b.onclick=fn;return b}
+var PGS=['home','form','sMenu','sFont','sNum','sEmoji','sComp','sPh','sPr','sAbout','sAbt'];
+function go(p){PGS.forEach(function(x){$(x).classList.toggle('hide',x!=p)});window.scrollTo(0,0);if(p=='home')renderList();if(p=='sPh'){SHOWN.ph=60;adSet('ph',false);mgRender('ph')}if(p=='sPr'){SHOWN.pr=60;adSet('pr',false);mgRender('pr')}}
+function sample(){return{pharm:'\u0635\u064a\u062f\u0644\u064a\u0629 \u0627\u0644\u0623\u0645\u0644',coop:'\u0641\u0644\u0627\u0646',dists:['\u0645\u0630\u062e\u0631 \u0627\u0644\u0646\u0648\u0631'],items:[{n:'Alvear Junior -Desma',q:'20',b:'30'},{n:'Capsolin Revulsivo -Desma',q:'10'}],note:'\u062a\u0648\u0635\u064a\u0644 \u0635\u0628\u0627\u062d\u0627\u064b',date:new Date().toISOString()}}
+function renderSet(){var s=getSt();$('cbEmoji').checked=s.emoji;$('cbDate').checked=s.date;
+  var fo=$('fontOpts');fo.innerHTML='';
+  [['pharm','\u0627\u0633\u0645 \u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629'],['dist','\u0627\u0633\u0645 \u0627\u0644\u0645\u0630\u062e\u0631'],['items','\u0627\u0644\u0639\u062f\u062f \u0648\u0627\u0644\u062a\u0631\u0642\u064a\u0645'],['note','\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0629 (\u0648\u0628\u0627\u0644\u062a\u0639\u0627\u0648\u0646)']].forEach(function(p){
+    var r=document.createElement('div');r.className='fr';var l=document.createElement('div');l.className='mut';l.style.marginBottom='6px';l.textContent=p[1];r.appendChild(l);
+    var c=document.createElement('div');c.className='chips';Object.keys(STY).forEach(function(k){c.appendChild(chip(STY[k][0],s.sty[p[0]]==k,function(){setSty(p[0],k)},STY[k][2]))});r.appendChild(c);fo.appendChild(r)});
+  var no=$('numOpts');no.innerHTML='';Object.keys(NUM).forEach(function(k){no.appendChild(chip(k=='enum'?'1\ufe0f\u20e3 2\ufe0f\u20e3 3\ufe0f\u20e3':k=='num'?'1. 2. 3.':NUM[k]+' '+NUM[k]+' '+NUM[k],s.num==k,function(){setOpt('num',k)}))});
+  if(s.numc)no.appendChild(chip(s.numc+' '+s.numc+' '+s.numc,s.num=='custom',function(){setOpt('num','custom')}));no.appendChild(emInput(function(v){var st=getSt();st.num='custom';st.numc=v;save('st',st);renderSet()}));
+  var eo=$('emOpts');eo.innerHTML='';eo.style.display=s.emoji?'block':'none';
+  Object.keys(EMO).forEach(function(k){var r=document.createElement('div');r.className='emr';var sp=document.createElement('span');sp.textContent=EMO[k][0];r.appendChild(sp);var d=document.createElement('div');var opts=EMO[k][1].slice();if(s.em[k]&&opts.indexOf(s.em[k])<0)opts.push(s.em[k]);opts.concat(['']).forEach(function(x){d.appendChild(chip(x||'بدون',s.em[k]==x,function(){setEm(k,x)}))});d.appendChild(emInput(function(v){setEm(k,v)}));r.appendChild(d);eo.appendChild(r)});
+  var h=text(sample(),true);$('pvF').innerHTML=h;$('pvN').innerHTML=h;$('pvE').innerHTML=h}
+function qs(x){var q=parseFloat(x.q),p=parseFloat(x.b);if(q>0&&p>0){var e=Math.floor(q*p/100);if(e>0)return '\u202A'+x.q+' +'+e+'\u202C'}return x.q}
+function text(o,h,pl){var S=getSt();if(pl)for(var k in S.sty)S.sty[k]='none';
+  function b(s,p){var z=S.sty[p||'pharm'],m=STY[z][1];if(!m)return s;if(h){var g={bold:'b',italic:'i',strike:'s',mono:'code'}[z];return '<'+g+'>'+s+'</'+g+'>'}return m+s+m}
+  function e(k){return S.emoji&&S.em[k]?S.em[k]+' ':''}
+  var t=e('pharm')+b('الصيدلية: '+o.pharm,'pharm')+'\n';
+  if(o.dists.length)t+=e('dist')+b('المذخر: '+o.dists.join('، '),'dist')+'\n';
+  t+='\n'+e('items')+b('المواد:','items')+'\n';o.items.forEach(function(x,i){t+=b(numStr(S.num,i,S.numc).trim(),'items')+' '+x.n+(x.q?' - '+b('عدد: '+qs(x),'items'):'')+'\n'});
+  if(o.coop)t+='\n'+e('coop')+b('بالتعاون مع: '+o.coop,'note')+'\n';
+  if(o.note)t+='\n'+e('note')+b('ملاحظة: '+o.note,'note')+'\n';
+  if(S.date)t+='\n'+e('date')+new Date(o.date).toLocaleString('ar-IQ');
+  return t}
+function persist(o){var l=load('orders',[]);l=l.filter(function(x){return x.id!==o.id});l.unshift(o);
+  try{localStorage.setItem('orders',JSON.stringify(l))}catch(e){l.forEach(function(x,i){if(i>0){x.img='';x.imgs=[]}});try{localStorage.setItem('orders',JSON.stringify(l))}catch(e2){toast('المساحة ممتلئة، احذف طلبيات قديمة')}}cur=o}
+function saveOrder(){var o=collect();if(!valid(o))return;learn(o);persist(o);toast('تم حفظ الطلبية ✅');goHome()}
+
+function share(o,app){
+  if(!valid(o))return;learn(o);persist(o);toast('تم حفظ الطلبية تلقائياً ✅');var t=text(o);
+  var plain=text(o,false,true),cap=!o.imgs.some(function(x){return x.ov&&x.ov.cap===false});
+  var outs=o.imgs.map(function(it){return composed(o,it)});
+  if(outs.length&&navigator.canShare){
+    var fs=outs.map(function(d,i){return dataToFile(d,'order'+(i+1)+'.jpg')});
+    if(navigator.canShare({files:fs})){
+      navigator.share(app=='wa'&&cap?{files:fs,text:t}:{files:fs}).then(function(){if(app!='wa'&&cap)showStep2(plain)}).catch(function(){});
+      return}}
+  if(outs.length){outs.forEach(function(d,i){var a=document.createElement('a');a.href=d;a.download='order'+(i+1)+'.jpg';document.body.appendChild(a);a.click();a.remove()});toast('تم تنزيل الصور، أرفقها يدوياً في المحادثة')}
+  var u;
+  if(app=='wa'){u='https://wa.me/?text='+encodeURIComponent(t)}
+  else u='https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(plain);
+  window.open(u,'_blank')}
+var baseImg=null,OV=null,IM=null,ED=null,FL=null,LY=null,TB=null,DRG=null;
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function kf(c){var r=c.getBoundingClientRect();return r.width?c.width/r.width:1}
+function dirOf(l){var m=l.match(/[A-Za-z\u0590-\u08FF]/);return m&&/[A-Za-z]/.test(m[0])?'ltr':'rtl'}
+function strokeDraw(c,st,W,H){c.save();c.lineCap='round';c.lineJoin='round';c.lineWidth=st.w*W;c.strokeStyle=st.c;c.fillStyle=st.c;c.globalCompositeOperation=st.t=='e'?'destination-out':'source-over';
+  var q=st.pts;c.beginPath();if(q.length==1){c.arc(q[0][0]*W,q[0][1]*H,st.w*W/2,0,6.3);c.fill()}else{c.moveTo(q[0][0]*W,q[0][1]*H);for(var i=1;i<q.length;i++)c.lineTo(q[i][0]*W,q[i][1]*H);c.stroke()}c.restore()}
+function buildFull(strokes,el){var W=el.naturalWidth,H=el.naturalHeight,f=document.createElement('canvas');f.width=W;f.height=H;var x=f.getContext('2d');x.drawImage(el,0,0);
+  if(strokes&&strokes.length){var l=document.createElement('canvas');l.width=W;l.height=H;var lx=l.getContext('2d');strokes.forEach(function(st){strokeDraw(lx,st,W,H)});x.drawImage(l,0,0)}return f}
+var KB=[['x','y','size','rot'],['x2','y2','size2','rot2']];
+function boxLines(T){if(!T.split)return[T.text];var L=T.text.split('\n'),c=Math.max(1,Math.min(L.length-1,T.cut||Math.ceil(L.length/2)));return[L.slice(0,c).join('\n'),L.slice(c).join('\n')]}
+function drawBox(c,W,H,txt,X,Y,S,T,edit,rot,hid,snap){
+  var fs=Math.max(8,Math.round(W*S/100));c.save();c.font='bold '+fs+'px "Segoe UI",Tahoma,Arial,sans-serif';c.textAlign='right';c.textBaseline='top';
+  var maxW=W*0.94-fs*1.2,lines=[];
+  txt.split('\n').forEach(function(p){if(!p.trim()){lines.push('');return}var cur='';p.split(' ').forEach(function(x){var t=cur?cur+' '+x:x;if(cur&&c.measureText(t).width>maxW){lines.push(cur);cur=x}else cur=t});lines.push(cur)});
+  var lh=fs*1.35,bw=0;lines.forEach(function(l){bw=Math.max(bw,c.measureText(l).width)});
+  var pad=fs*0.6,BW=bw+pad*2,BH=lines.length*lh+pad*2;
+  var bx=Math.max(0,Math.min(W-BW,X*W-BW/2)),by=Math.max(0,Math.min(H-BH,Y*H-BH/2));
+  var cx0=bx+BW/2,cy0=by+BH/2,ro=rot||0;if(hid){c.restore();return{x:bx,y:by,w:BW,h:BH,rot:ro,cx:cx0,cy:cy0,hx:-9999,hy:-9999,R:0}}if(ro){c.translate(cx0,cy0);c.rotate(ro);c.translate(-cx0,-cy0)}
+  c.globalAlpha=T.op==null?0.85:T.op;c.fillStyle=T.bg||'#ffffff';
+  if(T.bgs=='fit'){var n=lines.length,R=fs*0.5;c.beginPath();lines.forEach(function(l,i){if(!l.trim())return;var w=c.measureText(l).width+pad*2,x=T.dir=='ltr'?bx:bx+BW-w,y=by+pad*0.6+i*lh,h=lh+pad*0.8,r=Math.min(R,w/2,h/2);c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()});c.fill()}
+  else{rrect(c,bx,by,BW,BH,fs*0.5);c.fill()}
+  c.globalAlpha=1;
+  c.fillStyle=T.tc||'#111111';var D=T.dir||'auto';lines.forEach(function(l,i){var d=D=='auto'?dirOf(l):D,lt=D=='ltr';c.direction=d;c.textAlign=lt?'left':'right';c.fillText(l,lt?bx+pad:bx+BW-pad,by+pad+i*lh)});
+  var box={x:bx,y:by,w:BW,h:BH,rot:ro,cx:cx0,cy:cy0};
+  if(edit){var k=kf(c.canvas);
+    c.setLineDash([7*k,5*k]);c.lineWidth=2*k;c.strokeStyle='#0f766e';rrect(c,bx,by,BW,BH,fs*0.5);c.stroke();c.setLineDash([]);
+    if(ro){c.translate(cx0,cy0);c.rotate(-ro);c.translate(-cx0,-cy0)}
+    if(snap){var g=10*k;c.strokeStyle='#facc15';c.lineWidth=2.5*k;c.beginPath();c.moveTo(0,by-g);c.lineTo(W,by-g);c.moveTo(0,by+BH+g);c.lineTo(W,by+BH+g);c.stroke()}}
+  c.restore();return box}
+function drawOv(c,W,H,T,edit){if(!T||!T.text||!T.text.trim())return null;
+  if(T.split){if(T.x2==null)T.x2=.5;if(T.y2==null)T.y2=.75;if(T.size2==null)T.size2=T.size}
+  var out=[];boxLines(T).forEach(function(p,i){p=p.replace(/^\n+|\n+$/g,'');if(!p.trim())return;var k=KB[i],b=drawBox(c,W,H,p,T[k[0]],T[k[1]],T[k[2]],T,edit,T[k[3]]||0,!!(edit&&ED&&ED.hid===i),!!(edit&&ED&&ED.snap===i));b.i=i;out.push(b)});return out}
+function composed(o,it){if(!it||!it.img)return '';var im=it.im,has=im&&((im.strokes&&im.strokes.length)||im.cr);if(!it.ov&&!has)return it.img;if(!it.el)return it.img;
+  var F=buildFull(im&&im.strokes,it.el),W0=F.width,H0=F.height,cr=(im&&im.cr)||{x:0,y:0,w:1,h:1};
+  var sw=Math.round(cr.w*W0),sh=Math.round(cr.h*H0),c=document.createElement('canvas');c.width=sw;c.height=sh;var x=c.getContext('2d');x.drawImage(F,cr.x*W0,cr.y*H0,sw,sh,0,0,sw,sh);
+  if(it.ov){var T=JSON.parse(JSON.stringify(it.ov));if(T.text===T.gen)T.text=text(o,false,true);drawOv(x,sw,sh,T,false)}
+  return c.toDataURL('image/jpeg',0.88)}
+function hsl2hex(h,s,l){var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12,v=l-a*Math.max(-1,Math.min(k-3,9-k,1));return('0'+Math.round(v*255).toString(16)).slice(-2)};return '#'+f(0)+f(8)+f(4)}
+function colAt(t){if(t<0.16){var v=('0'+Math.round(255*(1-t/0.16)).toString(16)).slice(-2);return '#'+v+v+v}return hsl2hex((t-0.16)/0.84*330,1,0.5)}
+function mkBar(id,cb){var c=$(id),x=c.getContext('2d'),dn=false;c.width=600;c.height=40;for(var i=0;i<600;i++){x.fillStyle=colAt(i/599);x.fillRect(i,0,1,40)}
+  function pk(e){var r=c.getBoundingClientRect();cb(colAt(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))))}
+  c.addEventListener('pointerdown',function(e){dn=true;c.setPointerCapture(e.pointerId);pk(e)});c.addEventListener('pointermove',function(e){if(dn)pk(e)});c.addEventListener('pointerup',function(){dn=false})}
+function mkBarV(id,cb){var c=$(id),x=c.getContext('2d'),dn=false;c.width=40;c.height=600;for(var i=0;i<600;i++){x.fillStyle=colAt(i/599);x.fillRect(0,i,40,1)}
+  function pk(e){var r=c.getBoundingClientRect();cb(colAt(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))))}
+  c.addEventListener('pointerdown',function(e){dn=true;c.setPointerCapture(e.pointerId);pk(e)});c.addEventListener('pointermove',function(e){if(dn)pk(e)});c.addEventListener('pointerup',function(){dn=false})}
+function updSw(){if(!ED)return;$('swTc').style.background=ED.t.tc||'#111111';$('swBg').style.background=ED.t.bg||'#ffffff';$('swP').style.background=ED.pc}
+function openEd(){if(!baseImg){toast('انتظر لحظة ثم أعد المحاولة');return}bubClose();
+  var g=text(collect(),false,true),W0=baseImg.naturalWidth,H0=baseImg.naturalHeight;
+  var T=OV?JSON.parse(JSON.stringify(OV)):{text:g,gen:g,size:3.4,x:.5,y:.5,cap:true,tc:'#111111',bg:'#ffffff',op:.85};
+  if(!OV){var sv=load('edset',null);if(sv)['tc','bg','op'].forEach(function(k){if(sv[k]!=null)T[k]=sv[k]})}
+  if(T.text===T.gen){T.text=g;T.gen=g}if(!T.tc)T.tc='#111111';if(!T.bg)T.bg='#ffffff';if(T.op==null)T.op=.85;
+  ED={mode:'text',use:!!OV||!IM,t:T,strokes:IM&&IM.strokes?JSON.parse(JSON.stringify(IM.strokes)):[],cr:IM&&IM.cr?{x:IM.cr.x,y:IM.cr.y,w:IM.cr.w,h:IM.cr.h}:{x:0,y:0,w:1,h:1},pen:'p',pc:'#ff0000',ps:1.6,target:'tc'};
+  FL=document.createElement('canvas');FL.width=W0;FL.height=H0;LY=document.createElement('canvas');LY.width=W0;LY.height=H0;rebuildLY();
+  $('edText').value=T.text;$('edUse').checked=ED.use;$('edCap').checked=T.cap!==false;$('edOp').value=T.op;$('penSize').value=ED.ps;
+  $('ed').classList.remove('hide');setMode('view');setTg('tc');setPen('p');syncSplit();syncDir();$('inl').style.display='none';edTour()}
+function rebuildLY(){var x=LY.getContext('2d');x.clearRect(0,0,LY.width,LY.height);ED.strokes.forEach(function(st){strokeDraw(x,st,LY.width,LY.height)});refreshFL()}
+function refreshFL(){var x=FL.getContext('2d');x.clearRect(0,0,FL.width,FL.height);x.drawImage(baseImg,0,0);x.drawImage(LY,0,0)}
+function setMode(m){ED.mode=m;if(m=='text'&&!ED.use){ED.use=true;$('edUse').checked=true}
+  if(m=='crop')ED.crPrev={x:ED.cr.x,y:ED.cr.y,w:ED.cr.w,h:ED.cr.h};
+  var code={view:'v',pen:'p',text:'t',crop:'c'}[m];
+  document.querySelectorAll('#ed [data-v]').forEach(function(e){e.style.display=e.getAttribute('data-v').split(',').indexOf(code)>=0?'':'none'});
+  $('tabP').classList.toggle('on',m=='pen');$('tabT').classList.toggle('on',m=='text');updSw();drawEd();if(m=='text'&&H.wt){H.wt=0;edTxTour()}}
+function cropNo(){ED.cr=ED.crPrev;setMode('view')}
+function setTg(t){ED.target=t;$('tgTc').classList.toggle('on',t=='tc');$('tgBg').classList.toggle('on',t=='bg');updSw()}
+function setPen(t,sz){ED.pen=t;if(sz){ED.ps=sz;$('penSize').value=sz}
+  [['pb0','e',0],['pb1','p',0.6],['pb2','p',1.6],['pb3','p',4]].forEach(function(a){$(a[0]).classList.toggle('on',ED.pen==a[1]&&(a[1]=='e'||ED.ps==a[2]))})}
+function fitCv(){var c=$('cv'),st=$('stage'),sc=Math.min(st.clientWidth/c.width,st.clientHeight/c.height);c.style.width=Math.floor(c.width*sc)+'px';c.style.height=Math.floor(c.height*sc)+'px'}
+function cmk(){var w=$('cmk');if(!w)return;
+  if(!ED||!TB||!ED.use||ED.inl||ED.mode=='pen'||ED.mode=='crop'){w.style.display='none';return}
+  var c=$('cv'),sr=$('stage').getBoundingClientRect(),cr=c.getBoundingClientRect(),sx=cr.width/c.width,h='';
+  TB.forEach(function(b){h+='<div class="cm" style="left:'+(cr.left-sr.left+b.x*sx)+'px;top:'+(cr.top-sr.top+b.y*sx)+'px;width:'+(b.w*sx)+'px;height:'+(b.h*sx)+'px;transform:rotate('+(b.rot||0)+'rad)"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>'});
+  w.className=DRG?'still':'';w.innerHTML=h;w.style.display='block'}
+function drawEd(){drawEd0();cmk()}
+function drawEd0(){if(!ED||!baseImg)return;var c=$('cv'),W0=FL.width,H0=FL.height,r=ED.cr,x,k;TB=null;
+  if(ED.mode=='crop'){c.width=W0;c.height=H0;fitCv();x=c.getContext('2d');x.drawImage(FL,0,0);k=kf(c);
+    var x1=r.x*W0,y1=r.y*H0,x2=x1+r.w*W0,y2=y1+r.h*H0,mx=(x1+x2)/2,my=(y1+y2)/2,L=30*k;
+    x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W0,y1);x.fillRect(0,y2,W0,H0-y2);x.fillRect(0,y1,x1,y2-y1);x.fillRect(x2,y1,W0-x2,y2-y1);
+    x.strokeStyle='#fff';x.lineWidth=2*k;x.strokeRect(x1,y1,x2-x1,y2-y1);
+    x.lineWidth=k;x.globalAlpha=.5;x.beginPath();for(var i=1;i<3;i++){x.moveTo(x1+(x2-x1)*i/3,y1);x.lineTo(x1+(x2-x1)*i/3,y2);x.moveTo(x1,y1+(y2-y1)*i/3);x.lineTo(x2,y1+(y2-y1)*i/3)}x.stroke();x.globalAlpha=1;
+    x.lineWidth=6*k;x.beginPath();
+    [[x1,y1,1,1],[x2,y1,-1,1],[x1,y2,1,-1],[x2,y2,-1,-1]].forEach(function(q){x.moveTo(q[0]+q[2]*L,q[1]);x.lineTo(q[0],q[1]);x.lineTo(q[0],q[1]+q[3]*L)});
+    x.moveTo(mx-L/2,y1);x.lineTo(mx+L/2,y1);x.moveTo(mx-L/2,y2);x.lineTo(mx+L/2,y2);x.moveTo(x1,my-L/2);x.lineTo(x1,my+L/2);x.moveTo(x2,my-L/2);x.lineTo(x2,my+L/2);x.stroke()}
+  else{var sw=Math.round(r.w*W0),sh=Math.round(r.h*H0);c.width=sw;c.height=sh;fitCv();x=c.getContext('2d');x.drawImage(FL,r.x*W0,r.y*H0,sw,sh,0,0,sw,sh);if(ED.use)TB=drawOv(x,sw,sh,ED.t,ED.mode!='pen')}}
+var DIRP={auto:'<path d="M21 6H3M17 12H7M19 18H5"/>',rtl:'<path d="M21 6H3M21 12H9M21 18H5"/>',ltr:'<path d="M3 6h18M3 12h12M3 18h16"/>'};
+function syncDir(){var d=ED.t.dir||'auto';$('tgDir').innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+DIRP[d]+'</svg>';$('tgBgs').classList.toggle('on',ED.t.bgs=='fit')}
+function edDirNext(){var o=['auto','rtl','ltr'],d=ED.t.dir||'auto';ED.t.dir=o[(o.indexOf(d)+1)%3];syncDir();drawEd()}
+function edBgsTg(){ED.t.bgs=ED.t.bgs=='fit'?'box':'fit';syncDir();drawEd()}
+function edChg(){ED.t.text=$('edText').value;ED.t.op=parseFloat($('edOp').value);drawEd()}
+function syncSplit(){var T=ED.t;$('spBtn').innerHTML=T.split?ic('undo')+' دمج النص في مربع واحد':ic('scissors')+' فصل النص إلى جزئين';$('spCtl').style.display=T.split?'flex':'none'}
+function edSplit(){var T=ED.t;if(!T.split){var n=T.text.split('\n').length;T.split=true;T.cut=Math.max(1,Math.ceil(n/2));T.x2=T.x;T.y2=0.75;T.y=0.25;T.size2=T.size;ED.use=true;$('edUse').checked=true}else T.split=false;syncSplit();drawEd()}
+function edCut(d){var T=ED.t,n=T.text.split('\n').length;T.cut=Math.max(1,Math.min(Math.max(1,n-1),(T.cut||1)+d));drawEd()}
+function edUseChg(){ED.use=$('edUse').checked;drawEd()}
+function edRegen(){var g=text(collect(),false,true);ED.t.text=g;ED.t.gen=g;$('edText').value=g;drawEd()}
+function edUndo(){ED.strokes.pop();rebuildLY();drawEd()}
+function edClr(){ED.strokes=[];rebuildLY();drawEd()}
+function edCrReset(){ED.cr={x:0,y:0,w:1,h:1};drawEd()}
+function saveEdSet(){var T=ED&&ED.t;if(T)save('edset',{tc:T.tc,bg:T.bg,op:T.op})}
+function edOk(){if(ED&&ED.use)saveEdSet();setMode('view')}
+function closeEd(){bubClose();H.wt=0;$('ed').classList.add('hide');ED=null}
+function applyEd(){var T=ED.t;T.cap=$('edCap').checked;if(ED.use)saveEdSet();OV=ED.use?T:null;var cr=ED.cr,full=cr.x<0.001&&cr.y<0.001&&cr.w>0.999&&cr.h>0.999;
+  ED.strokes.forEach(function(st){st.pts=st.pts.map(function(q){return[Math.round(q[0]*1e4)/1e4,Math.round(q[1]*1e4)/1e4]})});
+  IM=(ED.strokes.length||!full)?{cr:full?null:cr,strokes:ED.strokes}:null;IMGS[EI].ov=OV;IMGS[EI].im=IM;closeEd();showImg();toast('تم تطبيق التعديلات ✅');hEd()}
+function removeOv(){IMGS[EI].ov=null;IMGS[EI].im=null;OV=null;IM=null;closeEd();showImg()}
+function edPoint(e){var c=$('cv'),r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function edDown(e){if(!ED)return;var c=$('cv'),p=edPoint(e),k=kf(c),m=ED.mode,W0=FL.width,H0=FL.height;
+  if(m=='text'||m=='view'){ED.ptrs=ED.ptrs||{};ED.ptrs[e.pointerId]={x:e.clientX,y:e.clientY,id:e.pointerId};if(!ED.use||!TB)return;var ks=Object.keys(ED.ptrs);if(ks.length>=2){pzStart(ED.ptrs[ks[0]],ED.ptrs[ks[1]]);c.setPointerCapture(e.pointerId);return}var hit=null;
+    for(var j=TB.length-1;j>=0&&!hit;j--){var b=TB[j],q=KB[b.i];
+      if(inBox(p,b))hit={k:'mv',i:b.i,x:p[0],y:p[1],ox:ED.t[q[0]],oy:ED.t[q[1]],px:e.clientX,py:e.clientY}}
+    if(!hit)return;DRG=hit}
+  else if(m=='pen'){var cr=ED.cr,st={t:ED.pen,c:ED.pc,w:ED.ps/100,pts:[[(cr.x*W0+p[0])/W0,(cr.y*H0+p[1])/H0]]};ED.strokes.push(st);DRG={k:'pn',st:st};strokeDraw(LY.getContext('2d'),st,W0,H0);refreshFL();drawEd()}
+  else{var r=ED.cr,x1=r.x*W0,y1=r.y*H0,x2=x1+r.w*W0,y2=y1+r.h*H0,t=28*k;
+    var inb=p[0]>x1-t&&p[0]<x2+t&&p[1]>y1-t&&p[1]<y2+t,z={l:inb&&Math.abs(p[0]-x1)<t,r:inb&&Math.abs(p[0]-x2)<t,t:inb&&Math.abs(p[1]-y1)<t,b:inb&&Math.abs(p[1]-y2)<t};
+    if(!(z.l||z.r||z.t||z.b)){if(p[0]>x1&&p[0]<x2&&p[1]>y1&&p[1]<y2)z.m=true;else return}
+    DRG={k:'cr',z:z,sx:p[0],sy:p[1],b:[x1,y1,x2,y2]}}
+  c.setPointerCapture(e.pointerId)}
+function edMove(e){if(ED&&ED.ptrs&&ED.ptrs[e.pointerId]){ED.ptrs[e.pointerId].x=e.clientX;ED.ptrs[e.pointerId].y=e.clientY}if(!DRG||!ED)return;if(DRG.k=='pz'){pzMove();return}var c=$('cv'),p=edPoint(e),d=DRG,W0=FL.width,H0=FL.height;
+  if(d.k=='mv'){if(!d.moved){if(Math.hypot(e.clientX-d.px,e.clientY-d.py)<8)return;d.moved=true}var q=KB[d.i];ED.t[q[0]]=Math.max(0,Math.min(1,d.ox+(p[0]-d.x)/c.width));ED.t[q[1]]=Math.max(0,Math.min(1,d.oy+(p[1]-d.y)/c.height))}
+  else if(d.k=='rs'){ED.t[KB[d.i][2]]=Math.max(1.2,Math.min(20,d.s0*Math.hypot(p[0]-d.cx,p[1]-d.cy)/d.d0))}
+  else if(d.k=='pn'){var cr=ED.cr,q=[(cr.x*W0+p[0])/W0,(cr.y*H0+p[1])/H0],l=d.st.pts[d.st.pts.length-1];if(Math.hypot((q[0]-l[0])*W0,(q[1]-l[1])*H0)<1.5)return;
+    d.st.pts.push(q);strokeDraw(LY.getContext('2d'),{t:d.st.t,c:d.st.c,w:d.st.w,pts:[l,q]},W0,H0);refreshFL()}
+  else{var b=d.b.slice(),dx=p[0]-d.sx,dy=p[1]-d.sy,mw=0.06*W0,mh=0.06*H0;
+    if(d.z.m){var w=b[2]-b[0],h=b[3]-b[1];b[0]=Math.max(0,Math.min(W0-w,b[0]+dx));b[1]=Math.max(0,Math.min(H0-h,b[1]+dy));b[2]=b[0]+w;b[3]=b[1]+h}
+    else{if(d.z.l)b[0]=Math.max(0,Math.min(b[2]-mw,b[0]+dx));if(d.z.r)b[2]=Math.min(W0,Math.max(b[0]+mw,b[2]+dx));if(d.z.t)b[1]=Math.max(0,Math.min(b[3]-mh,b[1]+dy));if(d.z.b)b[3]=Math.min(H0,Math.max(b[1]+mh,b[3]+dy))}
+    ED.cr={x:b[0]/W0,y:b[1]/H0,w:(b[2]-b[0])/W0,h:(b[3]-b[1])/H0}}
+  drawEd()}
+function inBox(p,b){var r=b.rot||0,dx=p[0]-b.cx,dy=p[1]-b.cy,cs=Math.cos(-r),sn=Math.sin(-r),x=dx*cs-dy*sn+b.cx,y=dx*sn+dy*cs+b.cy;return x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h}
+function pzStart(a,b){var pa=edPoint({clientX:a.x,clientY:a.y}),pb=edPoint({clientX:b.x,clientY:b.y}),pm=[(pa[0]+pb[0])/2,(pa[1]+pb[1])/2],best=null;
+  TB.forEach(function(x){if(!best&&(inBox(pm,x)||inBox(pa,x)||inBox(pb,x)))best=x});
+  if(!best){var bd=1e18;TB.forEach(function(x){var d=Math.hypot(pm[0]-x.cx,pm[1]-x.cy);if(d<bd){bd=d;best=x}})}
+  var q=KB[best.i],g=Math.atan2(b.y-a.y,b.x-a.x);var r0=ED.t[q[3]]||0;DRG={k:'pz',i:best.i,a:a.id,b:b.id,s0:ED.t[q[2]],rot:r0,away:Math.abs(Math.atan2(Math.sin(r0),Math.cos(r0)))>=0.12,d0:Math.max(10,Math.hypot(b.x-a.x,b.y-a.y)),gl:g}}
+function pzMove(){var d=DRG,A=ED.ptrs[d.a],B=ED.ptrs[d.b];if(!A||!B)return;var q=KB[d.i],ang=Math.atan2(B.y-A.y,B.x-A.x),da=ang-d.gl;da=Math.atan2(Math.sin(da),Math.cos(da));d.gl=ang;d.rot+=da;
+  var n=Math.abs(Math.atan2(Math.sin(d.rot),Math.cos(d.rot)));if(n>=0.12)d.away=true;var sn=d.away&&n<0.06;
+  if(sn&&ED.snap!==d.i){try{if(navigator.vibrate)navigator.vibrate(25)}catch(x){}}
+  ED.snap=sn?d.i:-1;
+  ED.t[q[2]]=Math.max(1.2,Math.min(20,d.s0*Math.hypot(B.x-A.x,B.y-A.y)/d.d0));ED.t[q[3]]=sn?0:d.rot;drawEd()}
+function upPtr(e,cancel){var d=DRG;if(ED&&ED.ptrs)delete ED.ptrs[e.pointerId];DRG=null;if(ED&&ED.snap>=0){ED.snap=-1;drawEd()}else cmk();
+  if(d&&d.k=='mv'&&!d.moved&&!cancel&&ED&&(ED.mode=='text'||ED.mode=='view'))inlOpen(d.i)}
+/* تحرير النص من داخل المربع */
+function h2r(h,a){var m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return h;var n=parseInt(m[1],16);return'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function inlPlace(){if(!ED||!ED.inl)return;var c=$('cv'),st=$('stage'),ta=$('inl'),b=null;if(TB)TB.forEach(function(x){if(x.i===ED.inl.i)b=x});if(!b)return;
+  var cr=c.getBoundingClientRect(),sr=st.getBoundingClientRect(),sx=cr.width/c.width,T=ED.t,fs=Math.max(8,Math.round(c.width*T[KB[b.i][2]]/100))*sx;
+  ta.style.left=(cr.left-sr.left+b.x*sx)+'px';ta.style.top=(cr.top-sr.top+b.y*sx)+'px';ta.style.width=(b.w*sx)+'px';ta.style.fontSize=fs+'px';ta.style.lineHeight='1.35';ta.style.padding=(fs*0.6)+'px';
+  ta.style.color=T.tc||'#111111';ta.style.background=h2r(T.bg||'#ffffff',T.op==null?0.85:T.op);ta.style.textAlign=T.dir=='ltr'?'left':'right';
+  ta.style.transform=b.rot?'rotate('+b.rot+'rad)':'none';ED.inl.minH=b.h*sx;ta.style.height='auto';ta.style.height=Math.max(ED.inl.minH,ta.scrollHeight)+'px'}
+function inlOpen(i){if(!ED||!ED.use||!TB)return;var T=ED.t,L=T.text.split('\n'),cut=Math.max(1,Math.min(L.length-1,T.cut||Math.ceil(L.length/2))),seg=L,pre=[],post=[];
+  if(T.split){if(i===0){seg=L.slice(0,cut);post=L.slice(cut)}else{pre=L.slice(0,cut);seg=L.slice(cut)}}
+  ED.hid=i;ED.inl={i:i,pre:pre,post:post,minH:0};drawEd();var ta=$('inl');ta.value=seg.join('\n');ta.style.display='block';inlPlace();ta.focus();setTimeout(inlPlace,350)}
+function inlClose(){if(!ED||!ED.inl)return;var o=ED.inl,T=ED.t,ta=$('inl'),lines=ta.value.replace(/\r/g,'').split('\n');
+  if(T.split)T.cut=o.i===0?Math.max(1,lines.length):Math.max(1,o.pre.length);
+  T.text=o.pre.concat(lines,o.post).join('\n');ED.hid=null;ED.inl=null;ta.style.display='none';$('edText').value=T.text;drawEd()}
+(function(){var ta=$('inl');ta.addEventListener('blur',inlClose);ta.addEventListener('input',function(){if(!ED||!ED.inl)return;ta.style.height='auto';ta.style.height=Math.max(ED.inl.minH,ta.scrollHeight)+'px'});window.addEventListener('resize',function(){if(ED&&ED.inl){drawEd();inlPlace()}})})();
+function showStep2(txt){$('st2').style.display='flex';$('st2b').onclick=function(){$('st2').style.display='none';if(navigator.share)navigator.share({text:txt}).catch(function(){});else window.open('https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(txt),'_blank')}}
+function getComps(){return load('comps',[])}
+function addComp(){var v=$('compIn').value.trim();if(!v)return;var l=getComps();if(l.indexOf(v)<0){l.push(v);save('comps',l)}$('compIn').value='';renderComps()}
+function delComp(i){var l=getComps();l.splice(i,1);save('comps',l);renderComps()}
+function renderComps(){var l=getComps(),cl=$('compList'),ab=$('addBtns');cl.innerHTML='';ab.innerHTML='';
+  l.forEach(function(c,i){cl.appendChild(chip(c+' ×',false,function(){delComp(i)}))});
+  function big(t,fn){var b=chip(t,false,fn);b.className='sec';b.style.padding='10px 16px';ab.appendChild(b)}
+  if(!l.length)big('+ إضافة مادة',function(){addItem()});
+  else l.forEach(function(c){big(c,function(){compItem(c)})})}
+function compItem(c){var rows=document.querySelectorAll('#items .row'),inp=rows[rows.length-1].querySelector('.in'),v=inp.value.trim();if(!v){toast('اكتب اسم المادة أولاً');return}if(v.toLowerCase().slice(-(c.length+2))!=(' -'+c).toLowerCase())inp.value=v+' -'+c;addItem();var n=document.querySelectorAll('#items .in');n[n.length-1].focus()}
+['change','picked'].forEach(function(ev){$('items').addEventListener(ev,hQty);$('pharm').addEventListener(ev,hPh);$('dists').addEventListener(ev,function(e){if(e.target.classList.contains('dn'))hDs()})});
+function sendWA(){var o=collect();if(!valid(o))return;share(o,'wa');goHome()}
+function sendTG(){var o=collect();if(!valid(o))return;share(o,'tg');goHome()}
+
+/* الواجهة */
+function reset(){$('pharm').value='';$('coop').value='';$('note').value='';$('dists').innerHTML='';$('items').innerHTML='';clearImg()}
+function newOrder(){cur=null;reset();addDist();addItem();$('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0);H={on:true,p:0,d:0,img:0,ed:0,q:0,b:0,c:0,wi:0,e:0,wt:0,fb:0};TS='';FC=null;clearTimeout(TD);tipsUI();if(tipsOn())setTimeout(function(){hintFix('اختار صورة الأوردر وبعدين دخل التفاصيل');setTimeout(function(){if(H.on&&!H.img)$('imgBtn').scrollIntoView({behavior:'smooth',block:'center'})},1200)},500)}
+function openOrder(id){H.on=false;bubClose();var o=load('orders',[]).filter(function(x){return x.id===id})[0];if(!o)return;
+  cur=o;reset();$('pharm').value=o.pharm;$('coop').value=o.coop||'';$('note').value=o.note||'';
+  (o.dists.length?o.dists:['']).forEach(addDist);o.items.forEach(function(i){addItem(i.n,i.q,i.b)});IMGS=(o.imgs||(o.img?[{img:o.img,ov:o.ov,im:o.im}]:[])).map(function(x){return mk(x.img,x.ov,x.im)});showImg();
+  $('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0)}
+function delOrder(id){ask('حذف هذه الطلبية نهائياً؟',function(){save('orders',load('orders',[]).filter(function(x){return x.id!==id}));renderList()})}
+function goHome(){bubClose();H.on=false;$('form').classList.add('hide');$('home').classList.remove('hide');renderList()}
+function renderList(){var l=load('orders',[]);$('cnt').textContent=l.length?l.length+' طلبية':'';
+  $('list').innerHTML=l.length?l.map(function(o){return'<div class="card ord" style="margin-bottom:8px"><div><b>'+esc(o.pharm)+'</b><div class="mut">'+o.items.length+' مادة · '+new Date(o.date).toLocaleDateString('ar-IQ')+'</div></div><div class="btns"><button class="sec" onclick="openOrder('+o.id+')">فتح</button><button class="dng" onclick="delOrder('+o.id+')">حذف</button></div></div>'}).join(''):'<div class="mut">لا توجد طلبيات محفوظة بعد.</div>'}
+
+suggest($('pharm'),function(){return PH},3);
+hydrate();loadLists();
+applyTheme();
+tipsUI();
+renderSet();
+renderComps();
+renderList();
+var cbC=function(c){if(!ED)return;if(ED.mode=='pen')ED.pc=c;else if(ED.target=='tc')ED.t.tc=c;else ED.t.bg=c;updSw();drawEd()};mkBarV('barV',cbC);mkBar('barH',cbC);
+window.addEventListener('resize',function(){if(ED)drawEd()});
+(function(){var c=$('cv');c.addEventListener('pointerdown',edDown);c.addEventListener('pointermove',edMove);c.addEventListener('pointerup',function(e){upPtr(e)});c.addEventListener('pointercancel',function(e){upPtr(e,true)});c.addEventListener('lostpointercapture',function(e){if(ED&&ED.ptrs)delete ED.ptrs[e.pointerId]})})();
+/* أيقونة التطبيق للشاشة الرئيسية */
+(function(){try{var im=new Image();im.onload=function(){function png(n){var c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(im,0,0,n,n);return c.toDataURL('image/png')}
+var a=document.createElement('link');a.rel='apple-touch-icon';a.href=png(180);document.head.appendChild(a);
+var m={name:'ezORDER',short_name:'ezORDER',start_url:location.href,theme_color:'#0f766e',background_color:'#0f766e',icons:[{src:png(192),sizes:'192x192',type:'image/png'},{src:png(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l)};
+im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2dd4bf\"/><stop offset=\".55\" stop-color=\"#0d9488\"/><stop offset=\"1\" stop-color=\"#115e59\"/></linearGradient><linearGradient id=\"fb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fde047\"/><stop offset=\"1\" stop-color=\"#f59e0b\"/></linearGradient><linearGradient id=\"fc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#14b8a6\"/><stop offset=\"1\" stop-color=\"#0f766e\"/></linearGradient><clipPath id=\"fk\"><rect width=\"512\" height=\"512\" rx=\"116\"/></clipPath></defs><rect width=\"512\" height=\"512\" rx=\"116\" fill=\"url(#fa)\"/><path clip-path=\"url(#fk)\" d=\"M0 0H512V190C390 140 190 190 0 110Z\" fill=\"#fff\" opacity=\".1\"/><rect x=\"132\" y=\"108\" width=\"248\" height=\"320\" rx=\"40\" fill=\"#000\" opacity=\".2\"/><rect x=\"132\" y=\"96\" width=\"248\" height=\"320\" rx=\"40\" fill=\"#fff\"/><rect x=\"170\" y=\"144\" width=\"120\" height=\"24\" rx=\"12\" fill=\"#99f6e4\"/><rect x=\"170\" y=\"190\" width=\"84\" height=\"24\" rx=\"12\" fill=\"#ccfbf1\"/><path d=\"M186 316l50 50 92-112\" fill=\"none\" stroke=\"url(#fc)\" stroke-width=\"40\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"376\" cy=\"132\" r=\"60\" fill=\"url(#fb)\" stroke=\"#0d9488\" stroke-width=\"10\"/><path d=\"M388 98L350 140H372L362 168L402 122H380Z\" fill=\"#fff\"/></svg>")}catch(e){}})();
+</script>
+<script>
+/* وضع الأوفلاين: تسجيل Service Worker (الملف sw.js يجب أن يكون بجانب index.html) */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
