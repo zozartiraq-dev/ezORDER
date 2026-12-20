@@ -1,5 +1,5 @@
 /* ezORDER - Service Worker للعمل بدون إنترنت */
-var CACHE = 'ezorder-offline-v1';
+var CACHE = 'ezorder-offline-v4';
 var FILES = ['./', './index.html'];
 
 self.addEventListener('install', function (e) {

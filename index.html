@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ezORDER</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22fa%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232dd4bf%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%230d9488%22/%3E%3Cstop offset=%221%22 stop-color=%22%23115e59%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fb%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fde047%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f59e0b%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22fc%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2314b8a6%22/%3E%3Cstop offset=%221%22 stop-color=%22%230f766e%22/%3E%3C/linearGradient%3E%3CclipPath id=%22fk%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22 fill=%22url(%23fa)%22/%3E%3Cpath clip-path=%22url(%23fk)%22 d=%22M0 0H512V190C390 140 190 190 0 110Z%22 fill=%22%23fff%22 opacity=%22.1%22/%3E%3Crect x=%22132%22 y=%22108%22 width=%22248%22 height=%22320%22 rx=%2240%22 fill=%22%23000%22 opacity=%22.2%22/%3E%3Crect x=%22132%22 y=%2296%22 width=%22248%22 height=%22320%22 rx=%2240%22 fill=%22%23fff%22/%3E%3Crect x=%22170%22 y=%22144%22 width=%22120%22 height=%2224%22 rx=%2212%22 fill=%22%2399f6e4%22/%3E%3Crect x=%22170%22 y=%22190%22 width=%2284%22 height=%2224%22 rx=%2212%22 fill=%22%23ccfbf1%22/%3E%3Cpath d=%22M186 316l50 50 92-112%22 fill=%22none%22 stroke=%22url(%23fc)%22 stroke-width=%2240%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%22376%22 cy=%22132%22 r=%2260%22 fill=%22url(%23fb)%22 stroke=%22%230d9488%22 stroke-width=%2210%22/%3E%3Cpath d=%22M388 98L350 140H372L362 168L402 122H380Z%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27%3E%3Crect%20width=%27512%27%20height=%27512%27%20rx=%27116%27%20fill=%27%230b2e2b%27/%3E%3Crect%20x=%2724%27%20y=%2724%27%20width=%27464%27%20height=%27464%27%20rx=%2796%27%20fill=%27none%27%20stroke=%27%2314b8a6%27%20stroke-width=%276%27%20opacity=%27.6%27/%3E%3Cg%20fill=%27none%27%20stroke-width=%2748%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M230%20150H130V362H230M130%20256H212%27%20stroke=%27%23fff%27/%3E%3Cpath%20d=%27M275%20150H375L275%20362H375%27%20stroke=%27%23a3e635%27/%3E%3C/g%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="ezORDER">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f5;--card:#fff;--tx:#14211d;--mut:#667570;--bd:#d9e2df;--pri:#0f766e;--pt:#fff;--dng:#c0392b}
@@ -76,8 +76,10 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px
 #inl{display:none}
 #cmk{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;display:none}
 #cmk .pzh{position:absolute;width:0;height:0;pointer-events:none}
-#cmk .pzh svg{position:absolute;left:-42px;top:-42px;overflow:visible;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000)}
-#cmk.still .pzh{opacity:0}
+#cmk .pzh svg{position:absolute;left:-28px;top:-28px;overflow:visible;filter:drop-shadow(0 2px 4px #000a);animation:pzB 1.8s ease-in-out infinite}
+#cmk .pzh .bd{fill:#0f766e;stroke:#fff;stroke-width:3}
+#cmk .pzh line,#cmk .pzh polyline{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pzB{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .pzh .pl{stroke:#fff;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
 .pzh .ar{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .pzh circle{fill:rgba(15,118,110,.7);stroke:#fff;stroke-width:3}
@@ -209,7 +211,7 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
 <div class="wrap">
 
 <div id="home">
-  <div class="top"><h1><span class="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="ha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#115e59"/></linearGradient><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient><clipPath id="hk"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#ha)"/><path clip-path="url(#hk)" d="M0 0H512V190C390 140 190 190 0 110Z" fill="#fff" opacity=".1"/><rect x="132" y="108" width="248" height="320" rx="40" fill="#000" opacity=".2"/><rect x="132" y="96" width="248" height="320" rx="40" fill="#fff"/><rect x="170" y="144" width="120" height="24" rx="12" fill="#99f6e4"/><rect x="170" y="190" width="84" height="24" rx="12" fill="#ccfbf1"/><path d="M186 316l50 50 92-112" fill="none" stroke="url(#hc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="132" r="60" fill="url(#hb)" stroke="#0d9488" stroke-width="10"/><path d="M388 98L350 140H372L362 168L402 122H380Z" fill="#fff"/></svg><span class="lgt"><b>ez</b>ORDER</span></span></h1><div style="display:flex;gap:8px"><button class="sec" id="thBtn" onclick="toggleTheme()"></button><button class="sec" onclick="go('sMenu')"><i data-i="sliders"></i> الإعدادات</button></div></div>
+  <div class="top"><h1><span class="lg"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='116' fill='#0b2e2b'/><rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='#14b8a6' stroke-width='6' opacity='.6'/><g fill='none' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M230 150H130V362H230M130 256H212' stroke='#fff'/><path d='M275 150H375L275 362H375' stroke='#a3e635'/></g></svg><span class="lgt"><b>ez</b>ORDER</span></span></h1><div style="display:flex;gap:8px"><button class="sec" id="thBtn" onclick="toggleTheme()"></button><button class="sec" onclick="go('sMenu')"><i data-i="sliders"></i> الإعدادات</button></div></div>
   <button class="pri big" onclick="newOrder()"><i data-i="plus"></i> إنشاء أوردر جديد</button>
   <div class="card">
     <div class="top"><b>الطلبيات المحفوظة</b><span class="mut" id="cnt"></span></div>
@@ -239,17 +241,17 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
   </div>
 
   <div class="card">
-    <label>رقم الصيدلاني (اختياري)</label>
-    <div class="rel"><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="07xxxxxxxxx" style="padding-right:84px" onchange="setPhone(this.value)"><button type="button" class="sec" onclick="pastePhone()" style="position:absolute;right:5px;top:50%;margin-top:-18px;height:36px;padding:0 12px;font-size:14px">لصق</button></div>
-    <div id="phChoices" class="chips" style="margin-top:8px"></div>
-    <button type="button" class="sec" style="width:100%;margin-top:10px" onclick="pickContact()"><i data-i="user"></i> اختيار من جهات الاتصال</button>
-  </div>
-
-  <div class="card">
     <label>بالتعاون مع (اختياري)</label>
     <input id="coop" placeholder="اكتب الاسم إن وجد">
     <label style="margin-top:12px">ملاحظة (اختياري)</label>
     <textarea id="note" rows="2"></textarea>
+  </div>
+
+  <div class="card">
+    <label>رقم الصيدلاني (اختياري)</label>
+    <div class="rel"><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="07xxxxxxxxx" style="padding-right:84px" onchange="setPhone(this.value)"><button type="button" class="sec" onclick="pastePhone()" style="position:absolute;right:5px;top:50%;margin-top:-18px;height:36px;padding:0 12px;font-size:14px">لصق</button></div>
+    <div id="phChoices" class="chips" style="margin-top:8px"></div>
+    <button type="button" class="sec" style="width:100%;margin-top:10px" onclick="pickContact()"><i data-i="user"></i> اختيار من جهات الاتصال</button>
   </div>
 
   <div class="card">
@@ -306,7 +308,7 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
 <div id="sAbt" class="hide">
   <div class="top"><h1><i data-i="heart"></i> حول التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
   <div class="card abt">
-    <div class="lg xl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="xa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#115e59"/></linearGradient><linearGradient id="xb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="xc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient><clipPath id="xk"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#xa)"/><path clip-path="url(#xk)" d="M0 0H512V190C390 140 190 190 0 110Z" fill="#fff" opacity=".1"/><rect x="132" y="108" width="248" height="320" rx="40" fill="#000" opacity=".2"/><rect x="132" y="96" width="248" height="320" rx="40" fill="#fff"/><rect x="170" y="144" width="120" height="24" rx="12" fill="#99f6e4"/><rect x="170" y="190" width="84" height="24" rx="12" fill="#ccfbf1"/><path d="M186 316l50 50 92-112" fill="none" stroke="url(#xc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="132" r="60" fill="url(#xb)" stroke="#0d9488" stroke-width="10"/><path d="M388 98L350 140H372L362 168L402 122H380Z" fill="#fff"/></svg><span class="lgt"><b>ez</b>ORDER</span></div>
+    <div class="lg xl"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='116' fill='#0b2e2b'/><rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='#14b8a6' stroke-width='6' opacity='.6'/><g fill='none' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M230 150H130V362H230M130 256H212' stroke='#fff'/><path d='M275 150H375L275 362H375' stroke='#a3e635'/></g></svg><span class="lgt"><b>ez</b>ORDER</span></div>
     <p>التطبيق مجاني بالكامل، صُنع لمساعدة المندوب على إنجاز عمله بأسهل وأسرع وأدق طريقة ممكنة.</p>
     <div class="cr"><span class="mut">الفكرة والتصميم</span><b>علي عبدالكريم</b></div>
   </div>
@@ -493,7 +495,7 @@ function edTour(){if(!tipsOn()||!H.on||H.e)return;H.e=1;var tk=ED;
   setTimeout(function(){if(ED!==tk)return;var h=handleEl();
     function s2(){if(ED!==tk)return;tip($('tabP'),'هذا القلم للرسم فوق المادة الغير مرغوب فيها',{ok:s3})}
     function s3(){if(ED!==tk)return;tip($('tabT'),'اضغط على علامة أء لتدخل إليها وتتعرف على كل تفاصيلها',{ok:function(){if(ED===tk)H.wt=1}})}
-    if(h)tip(h,'ضع إصبعين على النص واسحبهما لتكبيره وتصغيره وتدويره، والزوايا الوامضة تدلك على ذلك',{up:1,ok:s2});else s2()},500)}
+    if(h)tip(h,'ضع إصبعين على النص واسحبهما لتكبيره وتصغيره وتدويره، والعلامة في الزاوية اليسرى السفلى من النص تدلك على ذلك',{up:1,ok:s2});else s2()},500)}
 function edTxTour(){var tk=ED,i=0,S=[
   ['tgDir','اتجاه النص: كل ضغطة تغيّر محاذاة النص (تلقائي، يمين، يسار)',0],
   ['tgBgs','شكل الخلفية: مربع واحد للنص كله، أو خلفية ملاصقة لكل سطر',0],
@@ -751,10 +753,10 @@ function dataToFile(d,name){var a=d.split(','),b=atob(a[1]),n=b.length,u=new Uin
 function setPhone(v){v=String(v||'').replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[^\d+]/g,'');$('phone').value=v;$('phChoices').innerHTML=''}
 function pastePhone(){if(!navigator.clipboard||!navigator.clipboard.readText){toast('اضغط مطولاً على الحقل ثم اختر لصق');return}
   navigator.clipboard.readText().then(function(t){if(!t||!t.trim()){toast('لا يوجد شيء منسوخ');return}setPhone(t)}).catch(function(){toast('تعذر اللصق، اضغط مطولاً على الحقل ثم اختر لصق')})}
-function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){toast('اختيار جهات الاتصال غير مدعوم في هذا المتصفح، اكتب الرقم أو الصقه');return}
+function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){var why=window.isSecureContext===false?'يتطلب فتح التطبيق عبر رابط آمن https':'الميزة تعمل فقط على متصفح كروم في أندرويد (وليس داخل متصفح تطبيق آخر أو آيفون أو الكمبيوتر)';toast(why+'. البديل: انسخ الرقم من جهات الاتصال ثم اضغط زر لصق.',6000);$('phone').focus();return}
   navigator.contacts.select(['tel'],{multiple:false}).then(function(r){var t=r&&r[0]&&r[0].tel?r[0].tel:[],seen={},n=[];t.forEach(function(x){var v=String(x).replace(/[^\d+]/g,'');if(v&&!seen[v]){seen[v]=1;n.push(v)}});
     if(!n.length){if(r&&r.length)toast('لا يوجد رقم لهذه الجهة');return}
-    setPhone(n[0]);if(n.length>1){var b=$('phChoices');n.forEach(function(v){b.appendChild(chip(v,v==n[0],function(){setPhone(v)}))})}}).catch(function(){})}
+    setPhone(n[0]);if(n.length>1){var b=$('phChoices');n.forEach(function(v){b.appendChild(chip(v,v==n[0],function(){setPhone(v)}))})}}).catch(function(e){if(e&&e.name!=='AbortError')toast('تعذر فتح جهات الاتصال، انسخ الرقم واضغط لصق',5000)})}
 function collect(){
   return{id:cur&&cur.id||Date.now(),date:new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
     dists:[].map.call(document.querySelectorAll('.dn'),function(i){return i.value.trim()}).filter(Boolean),
@@ -796,11 +798,11 @@ function text(o,h,pl){var S=getSt();if(pl)for(var k in S.sty)S.sty[k]='none';
   function b(s,p){var z=S.sty[p||'pharm'],m=STY[z][1];if(!m)return s;if(h){var g={bold:'b',italic:'i',strike:'s',mono:'code'}[z];return '<'+g+'>'+s+'</'+g+'>'}return m+s+m}
   function e(k){return S.emoji&&S.em[k]?S.em[k]+' ':''}
   var t=e('pharm')+b('الصيدلية: '+o.pharm,'pharm')+'\n';
-  if(o.phone)t+=e('phone')+b('رقم الصيدلاني: \u202A'+o.phone+'\u202C','pharm')+'\n';
   if(o.dists.length)t+=e('dist')+b('المذخر: '+o.dists.join('، '),'dist')+'\n';
   t+='\n'+e('items')+b('المواد:','items')+'\n';o.items.forEach(function(x,i){t+=b(numStr(S.num,i,S.numc).trim(),'items')+' '+x.n+(x.q?' - '+b('عدد: '+qs(x),'items'):'')+'\n'});
   if(o.coop)t+='\n'+e('coop')+b('بالتعاون مع: '+o.coop,'note')+'\n';
   if(o.note)t+='\n'+e('note')+b('ملاحظة: '+o.note,'note')+'\n';
+  if(o.phone)t+=(o.note?'':'\n')+e('phone')+b('رقم الصيدلاني: \u202A'+o.phone+'\u202C','pharm')+'\n';
   if(S.date)t+='\n'+e('date')+new Date(o.date).toLocaleString('ar-IQ');
   return t}
 function persist(o){UM=null;var l=load('orders',[]);l=l.filter(function(x){return x.id!==o.id});l.unshift(o);
@@ -891,7 +893,7 @@ function fitCv(){var c=$('cv'),st=$('stage'),sc=Math.min(st.clientWidth/c.width,
 function cmk(){var w=$('cmk');if(!w)return;
   if(!ED||!TB||!ED.use||ED.inl||ED.mode=='pen'||ED.mode=='crop'){w.style.display='none';return}
   var c=$('cv'),sr=$('stage').getBoundingClientRect(),cr=c.getBoundingClientRect(),sx=cr.width/c.width,h='';
-  TB.forEach(function(b){h+='<div class="pzh" style="left:'+(cr.left-sr.left+b.cx*sx)+'px;top:'+(cr.top-sr.top+b.cy*sx)+'px"><svg viewBox="-42 -42 84 84" width="84" height="84"><line class="pl" x1="-28" y1="-28" x2="28" y2="28"/><polyline class="ar" points="-38,-26 -38,-38 -26,-38"/><polyline class="ar" points="38,26 38,38 26,38"/><g class="p1"><circle r="10"/></g><g class="p2"><circle r="10"/></g></svg></div>'});
+  TB.forEach(function(b){var r=b.rot||0,dx=b.x-b.cx,dy=b.y+b.h-b.cy,qx=b.cx+dx*Math.cos(r)-dy*Math.sin(r),qy=b.cy+dx*Math.sin(r)+dy*Math.cos(r),px=cr.left-sr.left+qx*sx,py=cr.top-sr.top+qy*sx;px=Math.max(28,Math.min(sr.width-28,px));py=Math.max(28,Math.min(sr.height-28,py));h+='<div class="pzh" style="left:'+px+'px;top:'+py+'px"><svg viewBox="-30 -30 60 60" width="56" height="56"><circle class="bd" r="27"/><line x1="-11" y1="11" x2="11" y2="-11"/><polyline points="-12,3 -12,12 -3,12"/><polyline points="12,-3 12,-12 3,-12"/></svg></div>'});
   w.className=DRG?'still':'';w.innerHTML=h;w.style.display='block'}
 function drawEd(){drawEd0();cmk()}
 function drawEd0(){if(!ED||!baseImg)return;var c=$('cv'),W0=FL.width,H0=FL.height,r=ED.cr,x,k;TB=null;
@@ -1014,7 +1016,7 @@ window.addEventListener('resize',function(){if(ED)drawEd()});
 var a=document.createElement('link');a.rel='apple-touch-icon';a.href=png(180);document.head.appendChild(a);
 var m={name:'ezORDER',short_name:'ezORDER',start_url:location.href,theme_color:'#0f766e',background_color:'#0f766e',icons:[{src:png(192),sizes:'192x192',type:'image/png'},{src:png(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
 var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l)};
-im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><defs><linearGradient id=\"fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2dd4bf\"/><stop offset=\".55\" stop-color=\"#0d9488\"/><stop offset=\"1\" stop-color=\"#115e59\"/></linearGradient><linearGradient id=\"fb\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fde047\"/><stop offset=\"1\" stop-color=\"#f59e0b\"/></linearGradient><linearGradient id=\"fc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#14b8a6\"/><stop offset=\"1\" stop-color=\"#0f766e\"/></linearGradient><clipPath id=\"fk\"><rect width=\"512\" height=\"512\" rx=\"116\"/></clipPath></defs><rect width=\"512\" height=\"512\" rx=\"116\" fill=\"url(#fa)\"/><path clip-path=\"url(#fk)\" d=\"M0 0H512V190C390 140 190 190 0 110Z\" fill=\"#fff\" opacity=\".1\"/><rect x=\"132\" y=\"108\" width=\"248\" height=\"320\" rx=\"40\" fill=\"#000\" opacity=\".2\"/><rect x=\"132\" y=\"96\" width=\"248\" height=\"320\" rx=\"40\" fill=\"#fff\"/><rect x=\"170\" y=\"144\" width=\"120\" height=\"24\" rx=\"12\" fill=\"#99f6e4\"/><rect x=\"170\" y=\"190\" width=\"84\" height=\"24\" rx=\"12\" fill=\"#ccfbf1\"/><path d=\"M186 316l50 50 92-112\" fill=\"none\" stroke=\"url(#fc)\" stroke-width=\"40\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"376\" cy=\"132\" r=\"60\" fill=\"url(#fb)\" stroke=\"#0d9488\" stroke-width=\"10\"/><path d=\"M388 98L350 140H372L362 168L402 122H380Z\" fill=\"#fff\"/></svg>")}catch(e){}})();
+im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='0' fill='#0b2e2b'/><rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='#14b8a6' stroke-width='6' opacity='.6'/><g fill='none' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M230 150H130V362H230M130 256H212' stroke='#fff'/><path d='M275 150H375L275 362H375' stroke='#a3e635'/></g></svg>")}catch(e){}})();
 </script>
 <script>
 /* وضع الأوفلاين: تسجيل Service Worker (الملف sw.js يجب أن يكون بجانب index.html) */
