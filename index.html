@@ -239,6 +239,13 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
   </div>
 
   <div class="card">
+    <label>رقم الصيدلاني (اختياري)</label>
+    <div class="rel"><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="07xxxxxxxxx" style="padding-right:84px" onchange="setPhone(this.value)"><button type="button" class="sec" onclick="pastePhone()" style="position:absolute;right:5px;top:50%;margin-top:-18px;height:36px;padding:0 12px;font-size:14px">لصق</button></div>
+    <div id="phChoices" class="chips" style="margin-top:8px"></div>
+    <button type="button" class="sec" style="width:100%;margin-top:10px" onclick="pickContact()"><i data-i="user"></i> اختيار من جهات الاتصال</button>
+  </div>
+
+  <div class="card">
     <label>بالتعاون مع (اختياري)</label>
     <input id="coop" placeholder="اكتب الاسم إن وجد">
     <label style="margin-top:12px">ملاحظة (اختياري)</label>
@@ -641,6 +648,7 @@ undo:'<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 
 checksq:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
 eraser:'<path d="M20 20H8L3.5 15.5a1.4 1.4 0 0 1 0-2L13.5 3.5a1.4 1.4 0 0 1 2 0L20.5 8.5a1.4 1.4 0 0 1 0 2L11 20"/>',
 pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'};
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'}
 function hydrate(root){(root||document).querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=ic(e.getAttribute('data-i'))})}
@@ -740,8 +748,15 @@ function pvEd(){var tmp={img:'x',el:baseImg,ov:ED.use?ED.t:null,im:{cr:ED.cr,str
 function dataToFile(d,name){var a=d.split(','),b=atob(a[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);return new File([u],name||'order.jpg',{type:'image/jpeg'})}
 
 /* الطلبية */
+function setPhone(v){v=String(v||'').replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[^\d+]/g,'');$('phone').value=v;$('phChoices').innerHTML=''}
+function pastePhone(){if(!navigator.clipboard||!navigator.clipboard.readText){toast('اضغط مطولاً على الحقل ثم اختر لصق');return}
+  navigator.clipboard.readText().then(function(t){if(!t||!t.trim()){toast('لا يوجد شيء منسوخ');return}setPhone(t)}).catch(function(){toast('تعذر اللصق، اضغط مطولاً على الحقل ثم اختر لصق')})}
+function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){toast('اختيار جهات الاتصال غير مدعوم في هذا المتصفح، اكتب الرقم أو الصقه');return}
+  navigator.contacts.select(['tel'],{multiple:false}).then(function(r){var t=r&&r[0]&&r[0].tel?r[0].tel:[],seen={},n=[];t.forEach(function(x){var v=String(x).replace(/[^\d+]/g,'');if(v&&!seen[v]){seen[v]=1;n.push(v)}});
+    if(!n.length){if(r&&r.length)toast('لا يوجد رقم لهذه الجهة');return}
+    setPhone(n[0]);if(n.length>1){var b=$('phChoices');n.forEach(function(v){b.appendChild(chip(v,v==n[0],function(){setPhone(v)}))})}}).catch(function(){})}
 function collect(){
-  return{id:cur&&cur.id||Date.now(),date:new Date().toISOString(),pharm:$('pharm').value.trim(),coop:$('coop').value.trim(),
+  return{id:cur&&cur.id||Date.now(),date:new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
     dists:[].map.call(document.querySelectorAll('.dn'),function(i){return i.value.trim()}).filter(Boolean),
     items:[].map.call(document.querySelectorAll('#items .row'),function(r){return{n:r.querySelector('.in').value.trim(),q:r.querySelector('.iq').value.trim(),b:r.querySelector('.ibn').value.trim()}}).filter(function(x){return x.n}),
     note:$('note').value.trim(),imgs:IMGS}}
@@ -750,7 +765,7 @@ function learn(o){addPh(o.pharm);o.dists.forEach(function(d){remember('sug_dist'
 var STY={bold:['عريض','*','font-weight:700'],italic:['مائل','_','font-style:italic'],strike:['يتوسطه خط','~','text-decoration:line-through'],mono:['خط ثابت','```','font-family:monospace'],none:['عادي','','']};
 var NUM={num:'1.',enum:'1️⃣',dot:'•',check:'✅',blue:'🔹',pill:'💊',star:'⭐'};
 function numStr(k,i,c){if(k=='custom')return(c||'•')+' ';if(k=='num')return (i+1)+'. ';if(k=='enum')return String(i+1).split('').map(function(d){return d+'\uFE0F\u20E3'}).join('')+' ';return NUM[k]+' '}
-var EMO={pharm:['الصيدلية',['🏥','💊','🏪','⚕️']],dist:['المذخر',['🏢','🚚','🏭','📍']],items:['المواد',['📦','💊','📋','🛍️']],note:['الملاحظة',['📝','💬','⚠️','📌']],coop:['بالتعاون مع',['🤝','👥','🔗','✍️']],date:['التاريخ',['📅','🕒','🗓️','⏰']]};
+var EMO={pharm:['الصيدلية',['🏥','💊','🏪','⚕️']],phone:['رقم الصيدلاني',['📞','📱','☎️','📲']],dist:['المذخر',['🏢','🚚','🏭','📍']],items:['المواد',['📦','💊','📋','🛍️']],note:['الملاحظة',['📝','💬','⚠️','📌']],coop:['بالتعاون مع',['🤝','👥','🔗','✍️']],date:['التاريخ',['📅','🕒','🗓️','⏰']]};
 function getSt(){var s=load('st',{}),em={};for(var k in EMO)em[k]=(s.em&&s.em[k]!=null)?s.em[k]:EMO[k][1][0];var d=s.style||(s.bold===false?'none':'bold'),sty={};['pharm','dist','items','note'].forEach(function(k){sty[k]=(s.sty&&s.sty[k])||d});return{numc:s.numc||'',num:s.num||'num',sty:sty,emoji:s.emoji!==false,date:s.date!==false,em:em}}
 function setOpt(k,v){var s=getSt();s[k]=v;save('st',s);renderSet()}
 function setSty(k,v){var s=getSt();s.sty[k]=v;save('st',s);renderSet()}
@@ -765,7 +780,7 @@ function pickGov(id){var first=!load('gov',null);save('gov',id);loadLists();rend
 function addGov(){var v=$('govNew').value.trim();if(!v)return;var z=nz(v);if(govList().some(function(x){return nz(x.name)==z})){toast('المحافظة موجودة');return}
   var l=load('govs',[]);l.push({id:'c'+Date.now(),name:v});save('govs',l);$('govNew').value='';renderGov();toast('تمت إضافة المحافظة ✅')}
 function go(p){PGS.forEach(function(x){$(x).classList.toggle('hide',x!=p)});window.scrollTo(0,0);if(p=='sGov')renderGov();if(p=='sMenu')$('govCur').textContent=govName(curGov());if(p=='home')renderList();if(p=='sPh'){SHOWN.ph=60;adSet('ph',false);mgRender('ph')}if(p=='sPr'){SHOWN.pr=60;adSet('pr',false);mgRender('pr')}}
-function sample(){return{pharm:'\u0635\u064a\u062f\u0644\u064a\u0629 \u0627\u0644\u0623\u0645\u0644',coop:'\u0641\u0644\u0627\u0646',dists:['\u0645\u0630\u062e\u0631 \u0627\u0644\u0646\u0648\u0631'],items:[{n:'Alvear Junior -Desma',q:'20',b:'30'},{n:'Capsolin Revulsivo -Desma',q:'10'}],note:'\u062a\u0648\u0635\u064a\u0644 \u0635\u0628\u0627\u062d\u0627\u064b',date:new Date().toISOString()}}
+function sample(){return{phone:'07701234567',pharm:'\u0635\u064a\u062f\u0644\u064a\u0629 \u0627\u0644\u0623\u0645\u0644',coop:'\u0641\u0644\u0627\u0646',dists:['\u0645\u0630\u062e\u0631 \u0627\u0644\u0646\u0648\u0631'],items:[{n:'Alvear Junior -Desma',q:'20',b:'30'},{n:'Capsolin Revulsivo -Desma',q:'10'}],note:'\u062a\u0648\u0635\u064a\u0644 \u0635\u0628\u0627\u062d\u0627\u064b',date:new Date().toISOString()}}
 function renderSet(){var s=getSt();$('cbEmoji').checked=s.emoji;$('cbDate').checked=s.date;
   var fo=$('fontOpts');fo.innerHTML='';
   [['pharm','\u0627\u0633\u0645 \u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629'],['dist','\u0627\u0633\u0645 \u0627\u0644\u0645\u0630\u062e\u0631'],['items','\u0627\u0644\u0639\u062f\u062f \u0648\u0627\u0644\u062a\u0631\u0642\u064a\u0645'],['note','\u0627\u0644\u0645\u0644\u0627\u062d\u0638\u0629 (\u0648\u0628\u0627\u0644\u062a\u0639\u0627\u0648\u0646)']].forEach(function(p){
@@ -781,6 +796,7 @@ function text(o,h,pl){var S=getSt();if(pl)for(var k in S.sty)S.sty[k]='none';
   function b(s,p){var z=S.sty[p||'pharm'],m=STY[z][1];if(!m)return s;if(h){var g={bold:'b',italic:'i',strike:'s',mono:'code'}[z];return '<'+g+'>'+s+'</'+g+'>'}return m+s+m}
   function e(k){return S.emoji&&S.em[k]?S.em[k]+' ':''}
   var t=e('pharm')+b('الصيدلية: '+o.pharm,'pharm')+'\n';
+  if(o.phone)t+=e('phone')+b('رقم الصيدلاني: \u202A'+o.phone+'\u202C','pharm')+'\n';
   if(o.dists.length)t+=e('dist')+b('المذخر: '+o.dists.join('، '),'dist')+'\n';
   t+='\n'+e('items')+b('المواد:','items')+'\n';o.items.forEach(function(x,i){t+=b(numStr(S.num,i,S.numc).trim(),'items')+' '+x.n+(x.q?' - '+b('عدد: '+qs(x),'items'):'')+'\n'});
   if(o.coop)t+='\n'+e('coop')+b('بالتعاون مع: '+o.coop,'note')+'\n';
@@ -971,10 +987,10 @@ function sendWA(){var o=collect();if(!valid(o))return;share(o,'wa');goHome()}
 function sendTG(){var o=collect();if(!valid(o))return;share(o,'tg');goHome()}
 
 /* الواجهة */
-function reset(){$('pharm').value='';$('coop').value='';$('note').value='';$('dists').innerHTML='';$('items').innerHTML='';clearImg()}
+function reset(){$('pharm').value='';$('phone').value='';$('phChoices').innerHTML='';$('coop').value='';$('note').value='';$('dists').innerHTML='';$('items').innerHTML='';clearImg()}
 function newOrder(){cur=null;reset();addDist();addItem();$('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0);H={on:true,p:0,d:0,img:0,ed:0,q:0,b:0,c:0,wi:0,e:0,wt:0,fb:0};TS='';FC=null;clearTimeout(TD);tipsUI();if(tipsOn())setTimeout(function(){hintFix('اختار صورة الأوردر وبعدين دخل التفاصيل');setTimeout(function(){if(H.on&&!H.img)$('imgBtn').scrollIntoView({behavior:'smooth',block:'center'})},1200)},500)}
 function openOrder(id){H.on=false;bubClose();var o=load('orders',[]).filter(function(x){return x.id===id})[0];if(!o)return;
-  cur=o;reset();$('pharm').value=o.pharm;$('coop').value=o.coop||'';$('note').value=o.note||'';
+  cur=o;reset();$('pharm').value=o.pharm;$('phone').value=o.phone||'';$('coop').value=o.coop||'';$('note').value=o.note||'';
   (o.dists.length?o.dists:['']).forEach(addDist);o.items.forEach(function(i){addItem(i.n,i.q,i.b)});IMGS=(o.imgs||(o.img?[{img:o.img,ov:o.ov,im:o.im}]:[])).map(function(x){return mk(x.img,x.ov,x.im)});showImg();
   $('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0)}
 function delOrder(id){ask('حذف هذه الطلبية نهائياً؟',function(){UM=null;save('orders',load('orders',[]).filter(function(x){return x.id!==id}));renderList()})}
