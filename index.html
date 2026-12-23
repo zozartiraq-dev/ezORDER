@@ -123,10 +123,19 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(15,118,110,.18)}
 #form>*:nth-child(5),#home>*:nth-child(5),#sMenu>*:nth-child(5){animation-delay:.16s}
 #form>*:nth-child(6),#sMenu>*:nth-child(6){animation-delay:.2s}
 #form>*:nth-child(7){animation-delay:.24s}
-#list .card{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}
+#home{padding-bottom:84px}
+#newBar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd)}
+#newBar .big{display:flex;justify-content:center;max-width:528px;margin:0 auto}
+#home.hide~#newBar{display:none}
+.htabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.htab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;background:var(--card);border:1px solid var(--bd);border-radius:14px;color:var(--tx);font-size:15px;font-weight:700}
+.htab b{font-size:24px;color:var(--pri)}
+.htab.on{background:var(--pri);border-color:var(--pri);color:var(--pt)}
+.htab.on b{color:var(--pt)}
+#list .card,#list2 .card{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}
 #list .card:nth-child(2){animation-delay:.05s}#list .card:nth-child(3){animation-delay:.1s}#list .card:nth-child(4){animation-delay:.15s}#list .card:nth-child(n+5){animation-delay:.2s}
-#home .pri.big{animation:glow 2.8s ease-in-out infinite;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:200% 100%;background-repeat:no-repeat}
-#home .pri.big:hover{animation:glow 2.8s ease-in-out infinite,shine 1.2s linear infinite}
+#newBar .pri.big{animation:glow 2.8s ease-in-out infinite;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:200% 100%;background-repeat:no-repeat}
+#newBar .pri.big:hover{animation:glow 2.8s ease-in-out infinite,shine 1.2s linear infinite}
 #items .row,#dists .row{animation:up .3s ease backwards}
 .sug{animation:drop .18s ease}
 .sug div{transition:background-color .15s,padding .15s}
@@ -214,12 +223,14 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
 
 <div id="home">
   <div class="top"><h1><span class="lg"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='116' fill='#0b2e2b'/><rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='#14b8a6' stroke-width='6' opacity='.6'/><g fill='none' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M230 150H130V362H230M130 256H212' stroke='#fff'/><path d='M275 150H375L275 362H375' stroke='#a3e635'/></g></svg><span class="lgt"><b>ez</b>ORDER</span></span></h1><div style="display:flex;gap:8px"><button class="sec" id="thBtn" onclick="toggleTheme()"></button><button class="sec" onclick="go('sMenu')"><i data-i="sliders"></i> الإعدادات</button></div></div>
-  <button class="pri big" onclick="newOrder()"><i data-i="plus"></i> إنشاء أوردر جديد</button>
-  <div class="card">
-    <div class="top"><b>الطلبيات المحفوظة</b><span class="mut" id="cnt"></span></div>
-    <div id="list" style="margin-top:10px"></div>
+  <div class="htabs">
+    <button class="htab" id="tU" onclick="hTab('u')"><span>طلبيات غير مرسلة</span><b id="cnt">0</b></button>
+    <button class="htab" id="tS" onclick="hTab('s')"><span>طلبيات مرسلة</span><b id="cnt2">0</b></button>
   </div>
+  <div class="card" id="boxU" style="display:none"><div id="list"></div></div>
+  <div class="card" id="boxS" style="display:none"><div id="list2"></div></div>
 </div>
+<div id="newBar"><button class="pri big" onclick="newOrder()"><i data-i="plus"></i> إنشاء أوردر جديد</button></div>
 
 <div id="form" class="hide">
   <div class="top"><h1>أوردر جديد</h1><button class="sec" onclick="goHome()">رجوع</button></div>
@@ -277,6 +288,7 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
   <button class="menu" onclick="go('sGov')"><i data-i="pin"></i> المحافظة: <span id="govCur"></span><i data-i="chev" class="chev"></i></button>
   <button class="menu" onclick="go('sPh')"><i data-i="cross"></i> الصيدليات المقترحة<i data-i="chev" class="chev"></i></button>
   <button class="menu" onclick="go('sPr')"><i data-i="pill"></i> المواد المقترحة<i data-i="chev" class="chev"></i></button>
+  <button class="menu" onclick="go('sAbt')"><i data-i="heart"></i> حول التطبيق<i data-i="chev" class="chev"></i></button>
   </div>
 <div id="sFont" class="hide">
   <div class="top"><h1>تنسيق الخط</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
@@ -299,20 +311,13 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
   </div>
   <div class="mut" style="margin-bottom:6px">النموذج</div><div class="pv" id="pvE"></div>
 </div>
-<div id="sAbout" class="hide">
-  <div class="top"><h1><i data-i="info"></i> ميزات التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
-  <div class="card about"><h3>إنشاء الأوردر</h3><ul><li>اقتراح اسم الصيدلية من أول 3 أحرف (559 صيدلية جاهزة) حتى مع اختلاف الكتابة والأسماء المتشابهة</li><li>إضافة أكثر من مذخر مع اقتراح الأسماء المستعملة سابقاً</li><li>اقتراح المواد من أول 3 أحرف مع اسم الشركة (317 منتجاً جاهزاً)</li><li>إضافة أي عدد من المواد مع العدد لكل مادة</li><li>حقل النسبة % يحسب الكمية الإضافية تلقائياً ويعرض الإجمالي مباشرة (مثل 10 +1)</li><li>أزرار الشركات: ضغطة واحدة تضيف اسم الشركة للمادة وتفتح حقلاً جديداً</li><li>حقلان اختياريان: بالتعاون مع، والملاحظة</li></ul></div>
-  <div class="card about"><h3>الصور والتحرير</h3><ul><li>إضافة أكثر من صورة للأوردر الواحد مع معاينة بزر العين</li><li>قص الصورة بإطار واضح تسحب زواياه وحوافه، مع تدويرها وقلبها يميناً ويساراً وفوق وتحت</li><li>قلم وممحاة بألوان وأحجام مختلفة مع زر تراجع</li><li>نسخ وصف الطلبية داخل الصورة تلقائياً بالاتجاه الصحيح للكتابة</li><li>تحريك النص بالسحب، وتكبيره وتصغيره بإصبع واحد من العلامة في زاويته</li><li>تعديل كلام النص واختيار لون الكتابة ولون الخلفية وشفافيتها</li><li>فصل النص إلى جزئين في مكانين مختلفين إذا ضاقت الصورة</li><li>خيار إرسال الوصف أسفل الصورة أو الاكتفاء بالنص داخلها</li></ul></div>
-  <div class="card about"><h3>الإرسال والحفظ</h3><ul><li>إرسال الطلبية عبر واتساب بوصف مرتب مع كل الصور</li><li>حفظ تلقائي عند الإرسال، وزر حفظ يدوي</li><li>فتح الطلبيات المحفوظة وتعديلها وإعادة إرسالها أو حذفها</li></ul></div>
-  <div class="card about"><h3>الإعدادات</h3><ul><li>تنسيق الخط لكل جزء: الصيدلية، المذخر، العدد والترقيم، الملاحظة (عريض، مائل، يتوسطه خط، خط ثابت، عادي)</li><li>ترقيم المواد بأرقام عادية أو إيموجي أو رموز، مع إضافة رمز خاص من الكيبورد</li><li>اختيار إيموجي لكل حقل أو إخفاؤه، مع إضافة إيموجي من الكيبورد، وإظهار التاريخ أو إخفاؤه</li><li>إضافة الشركات وحذفها</li><li>إدارة الصيدليات والمواد المقترحة: إضافة وتعديل وحذف فردي أو جماعي، بحث، وعرض المزيد</li><li>استيراد الصيدليات والمواد من ملف Excel مع تنزيل نموذج جاهز</li><li>معاينة مباشرة لكل إعداد قبل اعتماده</li></ul></div>
-  <div class="card about"><h3>عام</h3><ul><li>يعمل بدون إنترنت ومعه، وإنما الإنترنت للإرسال فقط</li><li>وضع نهاري وليلي</li><li>حركات ناعمة وأيقونات بسيطة</li><li>واجهة عربية كاملة تعمل على الهاتف والكمبيوتر بدون تثبيت</li></ul></div>
-</div>
 <div id="sAbt" class="hide">
-  <div class="top"><h1><i data-i="heart"></i> حول التطبيق</h1><button class="sec" onclick="go('home')">رجوع</button></div>
+  <div class="top"><h1><i data-i="heart"></i> حول التطبيق</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
   <div class="card abt">
     <div class="lg xl"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='116' fill='#0b2e2b'/><rect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='#14b8a6' stroke-width='6' opacity='.6'/><g fill='none' stroke-width='48' stroke-linecap='round' stroke-linejoin='round'><path d='M230 150H130V362H230M130 256H212' stroke='#fff'/><path d='M275 150H375L275 362H375' stroke='#a3e635'/></g></svg><span class="lgt"><b>ez</b>ORDER</span></div>
     <p>التطبيق مجاني بالكامل، صُنع لمساعدة المندوب على إنجاز عمله بأسهل وأسرع وأدق طريقة ممكنة.</p>
     <div class="cr"><span class="mut">الفكرة والتصميم</span><b>علي عبدالكريم</b></div>
+    <div class="cr" style="margin-top:14px"><span class="mut">للتواصل</span><b><a href="https://wa.me/9647831698069" target="_blank" rel="noopener" dir="ltr" style="color:inherit;text-decoration:none">07831698069</a></b></div>
   </div>
 </div>
 <div id="sPh" class="hide">
@@ -354,13 +359,12 @@ h1 [data-i]{color:var(--pri);margin-inline-end:6px}h1 svg.i{width:26px;height:26
 <div id="sComp" class="hide">
   <div class="top"><h1>الشركات</h1><button class="sec" onclick="go('sMenu')">رجوع</button></div>
   <div class="card">
-    <div class="row"><input id="compIn" placeholder="اسم الشركة"><button class="pri" onclick="addComp()">إضافة</button></div>
+    <button class="pri" id="compTg" style="width:100%;margin-bottom:10px" onclick="tgAdd('comp')">＋ إضافة شركة ▾</button>
+    <div id="compAdd" class="hide dd" style="margin-bottom:10px"><div class="row"><input id="compNew" placeholder="اسم الشركة"><button class="pri" onclick="addComp()">إضافة</button></div></div>
     <div id="compList" class="chips"></div>
   </div>
 </div>
 </div>
-<div class="sig" style="margin-bottom:0"><button class="sec" onclick="go('sAbout')"><i data-i="info"></i> ميزات التطبيق</button> <button class="sec" onclick="go('sAbt')" style="margin-inline-start:6px"><i data-i="heart"></i> حول التطبيق</button></div>
-<div class="sig">علي كريم : <a href="https://wa.me/9647831698069" target="_blank" rel="noopener" dir="ltr">07831698069</a></div>
 <div id="dlg" class="hide"><div class="dbox"><div id="dmsg"></div><div class="acts"><button class="dng" id="dok">حذف نهائي</button><button class="sec" onclick="dclose()">إلغاء</button></div></div></div>
 <div id="pvBox" class="hide">
   <button class="ib" style="position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px" onclick="pvClose()"><i data-i="x"></i></button>
@@ -699,7 +703,7 @@ function mgEdit(k,i,r){var L=mgData(k),x=L[i],a=document.createElement('input'),
   r.appendChild(mgBtn('check',function(){var v=a.value.trim();if(!v)return;L[i]=k=='ph'?v:[v,b.value.trim()];mgSave(k);mgRender(k);toast('تم الحفظ ✅')},'var(--pri)'));
   r.appendChild(mgBtn('x',function(){mgRender(k)}))}
 function mgAdd(k){var v=$(k+'New').value.trim();if(!v)return;if(k=='ph')PHL.unshift(v);else PRL.unshift([v,$('prCo').value.trim()]);$(k+'New').value='';if(k=='pr')$('prCo').value='';mgSave(k);$(k+'Q').value='';mgRender(k);toast('تمت الإضافة ✅')}
-function adSet(k,o){$(k+'Add').classList.toggle('hide',!o);$(k+'Tg').textContent=(k=='ph'?'＋ إضافة صيدلية ':'＋ إضافة مادة ')+(o?'▴':'▾')}
+function adSet(k,o){$(k+'Add').classList.toggle('hide',!o);$(k+'Tg').textContent=(k=='ph'?'＋ إضافة صيدلية ':k=='comp'?'＋ إضافة شركة ':'＋ إضافة مادة ')+(o?'▴':'▾')}
 function tgAdd(k){var o=$(k+'Add').classList.contains('hide');adSet(k,o);if(o)$(k+'New').focus()}
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t=='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 function applyTheme(){var t=load('theme','light');if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');$('thBtn').innerHTML=ic(isDark()?'sun':'moon')}
@@ -767,7 +771,7 @@ function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){var 
     if(!n.length){if(r&&r.length)toast('لا يوجد رقم لهذه الجهة');return}
     setPhone(n[0]);if(n.length>1){var b=$('phChoices');n.forEach(function(v){b.appendChild(chip(v,v==n[0],function(){setPhone(v)}))})}}).catch(function(e){if(e&&e.name!=='AbortError')toast('تعذر فتح جهات الاتصال، انسخ الرقم واضغط لصق',5000)})}
 function collect(){
-  return{id:cur&&cur.id||Date.now(),date:new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
+  return{id:cur&&cur.id||Date.now(),sent:cur&&cur.sent||0,date:new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
     dists:[].map.call(document.querySelectorAll('.dn'),function(i){return i.value.trim()}).filter(Boolean),
     items:[].map.call(document.querySelectorAll('#items .row'),function(r){return{n:r.querySelector('.in').value.trim(),q:r.querySelector('.iq').value.trim(),b:r.querySelector('.ibn').value.trim()}}).filter(function(x){return x.n}),
     note:$('note').value.trim(),imgs:IMGS}}
@@ -782,7 +786,7 @@ function setOpt(k,v){var s=getSt();s[k]=v;save('st',s);renderSet()}
 function setSty(k,v){var s=getSt();s.sty[k]=v;save('st',s);renderSet()}
 function setEm(k,v){var s=getSt();s.em[k]=v;save('st',s);renderSet()}
 function chip(t,on,fn,sty){var b=document.createElement('button');b.className='chip'+(on?' on':'');b.textContent=t;if(sty)b.style.cssText=sty;b.onclick=fn;return b}
-var PGS=['home','form','sMenu','sFont','sNum','sEmoji','sComp','sPh','sPr','sAbout','sAbt','sGov'];
+var PGS=['home','form','sMenu','sFont','sNum','sEmoji','sComp','sPh','sPr','sAbt','sGov'];
 function renderGov(){var saved=load('gov',null),cur=curGov(),b=$('govList');b.innerHTML='';
   $('govH').textContent=saved?'المحافظة':'اختر المحافظة';$('govBack').style.display=saved?'':'none';
   govList().forEach(function(g){var e=document.createElement('button');e.className='menu';e.innerHTML=ic('pin')+'<span></span>'+(saved&&g.id==cur?'<span class="chev">'+ic('check')+'</span>':'');
@@ -825,13 +829,14 @@ function share(o,app){
   if(outs.length&&navigator.canShare){
     var fs=outs.map(function(d,i){return dataToFile(d,'order'+(i+1)+'.jpg')});
     if(navigator.canShare({files:fs})){
-      navigator.share(app=='wa'&&cap?{files:fs,text:t}:{files:fs}).then(function(){if(app!='wa'&&cap)showStep2(plain)}).catch(function(){});
+      navigator.share(app=='wa'&&cap?{files:fs,text:t}:{files:fs}).then(function(){if(app!='wa'&&cap)showStep2(plain)}).catch(function(e){if(!e||e.name!='AbortError')fb()});
       return}}
-  if(outs.length){outs.forEach(function(d,i){var a=document.createElement('a');a.href=d;a.download='order'+(i+1)+'.jpg';document.body.appendChild(a);a.click();a.remove()});toast('تم تنزيل الصور، أرفقها يدوياً في المحادثة')}
-  var u;
-  if(app=='wa'){u='https://wa.me/?text='+encodeURIComponent(t)}
-  else u='https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(plain);
-  window.open(u,'_blank')}
+  fb();
+  function fb(){if(outs.length){outs.forEach(function(d,i){var a=document.createElement('a');a.href=d;a.download='order'+(i+1)+'.jpg';document.body.appendChild(a);a.click();a.remove()});toast('تم تنزيل الصور، أرفقها يدوياً في المحادثة')}
+    var u;
+    if(app=='wa'){u='https://wa.me/?text='+encodeURIComponent(t)}
+    else u='https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(plain);
+    window.open(u,'_blank')}}
 var baseImg=null,OV=null,IM=null,ED=null,FL=null,LY=null,TB=null,DRG=null;
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function kf(c){var r=c.getBoundingClientRect();return r.width?c.width/r.width:1}
@@ -1000,7 +1005,7 @@ function inlClose(){if(!ED||!ED.inl)return;var o=ED.inl,T=ED.t,ta=$('inl'),lines
 (function(){var ta=$('inl');ta.addEventListener('blur',inlClose);ta.addEventListener('input',function(){if(!ED||!ED.inl)return;ta.style.height='auto';ta.style.height=Math.max(ED.inl.minH,ta.scrollHeight)+'px'});window.addEventListener('resize',function(){if(ED&&ED.inl){drawEd();inlPlace()}})})();
 function showStep2(txt){$('st2').style.display='flex';$('st2b').onclick=function(){$('st2').style.display='none';if(navigator.share)navigator.share({text:txt}).catch(function(){});else window.open('https://t.me/share/url?url='+encodeURIComponent(' ')+'&text='+encodeURIComponent(txt),'_blank')}}
 function getComps(){return load('comps',[])}
-function addComp(){var v=$('compIn').value.trim();if(!v)return;var l=getComps();if(l.indexOf(v)<0){l.push(v);save('comps',l)}$('compIn').value='';renderComps()}
+function addComp(){var v=$('compNew').value.trim();if(!v)return;var l=getComps();if(l.indexOf(v)<0){l.push(v);save('comps',l)}$('compNew').value='';adSet('comp',false);renderComps()}
 function delComp(i){var l=getComps();l.splice(i,1);save('comps',l);renderComps()}
 function renderComps(){var l=getComps(),cl=$('compList'),ab=$('addBtns');cl.innerHTML='';ab.innerHTML='';
   l.forEach(function(c,i){cl.appendChild(chip(c+' ×',false,function(){delComp(i)}))});
@@ -1009,8 +1014,8 @@ function renderComps(){var l=getComps(),cl=$('compList'),ab=$('addBtns');cl.inne
   else l.forEach(function(c){big(c,function(){compItem(c)})})}
 function compItem(c){var rows=document.querySelectorAll('#items .row'),inp=rows[rows.length-1].querySelector('.in'),v=inp.value.trim();if(!v){toast('اكتب اسم المادة أولاً');return}if(v.toLowerCase().slice(-(c.length+2))!=(' -'+c).toLowerCase())inp.value=v+' -'+c;addItem();var n=document.querySelectorAll('#items .in');n[n.length-1].focus()}
 ['change','picked'].forEach(function(ev){$('items').addEventListener(ev,hQty);$('pharm').addEventListener(ev,hPh);$('dists').addEventListener(ev,function(e){if(e.target.classList.contains('dn'))hDs()})});
-function sendWA(){var o=collect();if(!valid(o))return;share(o,'wa');goHome()}
-function sendTG(){var o=collect();if(!valid(o))return;share(o,'tg');goHome()}
+function sendWA(){var o=collect();if(!valid(o))return;o.sent=1;share(o,'wa');goHome()}
+function sendTG(){var o=collect();if(!valid(o))return;o.sent=1;share(o,'tg');goHome()}
 
 /* الواجهة */
 function reset(){$('pharm').value='';$('phone').value='';$('phChoices').innerHTML='';$('coop').value='';$('note').value='';$('dists').innerHTML='';$('items').innerHTML='';clearImg()}
@@ -1021,8 +1026,11 @@ function openOrder(id){H.on=false;bubClose();var o=load('orders',[]).filter(func
   $('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0)}
 function delOrder(id){ask('حذف هذه الطلبية نهائياً؟',function(){UM=null;save('orders',load('orders',[]).filter(function(x){return x.id!==id}));renderList()})}
 function goHome(){bubClose();H.on=false;$('form').classList.add('hide');$('home').classList.remove('hide');renderList()}
-function renderList(){var l=load('orders',[]);$('cnt').textContent=l.length?l.length+' طلبية':'';
-  $('list').innerHTML=l.length?l.map(function(o){return'<div class="card ord" style="margin-bottom:8px"><div><b>'+esc(o.pharm)+'</b><div class="mut">'+o.items.length+' مادة · '+new Date(o.date).toLocaleDateString('ar-IQ')+'</div></div><div class="btns"><button class="sec" onclick="openOrder('+o.id+')">فتح</button><button class="dng" onclick="delOrder('+o.id+')">حذف</button></div></div>'}).join(''):'<div class="mut">لا توجد طلبيات محفوظة بعد.</div>'}
+var HT='';function hTab(k){HT=HT==k?'':k;renderList()}
+function renderList(){var all=load('orders',[]),l=all.filter(function(o){return !o.sent}),l2=all.filter(function(o){return o.sent});$('cnt').textContent=l.length;$('cnt2').textContent=l2.length;$('tU').classList.toggle('on',HT=='u');$('tS').classList.toggle('on',HT=='s');$('boxU').style.display=HT=='u'?'':'none';$('boxS').style.display=HT=='s'?'':'none';
+  function card(o){return'<div class="card ord" style="margin-bottom:8px"><div><b>'+esc(o.pharm)+'</b><div class="mut">'+o.items.length+' مادة · '+new Date(o.date).toLocaleDateString('ar-IQ')+'</div></div><div class="btns"><button class="sec" onclick="openOrder('+o.id+')">فتح</button><button class="dng" onclick="delOrder('+o.id+')">حذف</button></div></div>'}
+  $('list').innerHTML=l.length?l.map(card).join(''):'<div class="mut">لا توجد طلبيات غير مرسلة.</div>';
+  $('list2').innerHTML=l2.length?l2.map(card).join(''):'<div class="mut">لا توجد طلبيات مرسلة.</div>'}
 
 suggest($('pharm'),function(){return PH},3,rankPh);
 hydrate();loadLists();
