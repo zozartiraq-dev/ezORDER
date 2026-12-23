@@ -40,6 +40,12 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px
 #prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px;display:none}
 .top{display:flex;justify-content:space-between;align-items:center}
 .mut{color:var(--mut);font-size:14px}
+.st{display:inline-block;padding:2px 14px;border-radius:12px;font-size:14px;font-weight:700;color:#fff;margin-right:6px}
+.st.on{background:#16a34a}
+.st.off{background:#dc2626}
+.meta{display:flex;align-items:center;gap:9px;margin-top:4px;white-space:nowrap;color:var(--mut);font-size:13px}
+.meta i{width:1px;height:13px;background:var(--bd)}
+.meta span:first-child{color:var(--tx);font-weight:600}
 .ord{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ord .btns{display:flex;gap:6px}
 .ord button{padding:8px 10px;font-size:14px}
@@ -54,7 +60,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 14px
 .emr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .emr>div{display:flex;gap:4px}
 .emr .chip{padding:5px 8px}
-.pv{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:15px}
+.pv{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:15px;unicode-bidi:plaintext;text-align:start}
 .menu{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:16px;margin-bottom:10px;font-size:17px}
 .fr{margin-bottom:14px}
 #ed{position:fixed;inset:0;z-index:20;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;--bg:#161616;--card:#1d1d1d;--tx:#fff;--mut:#aaa;--bd:#333;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -590,7 +596,7 @@ function shortFor(full){var sh=shortName(full);if(sh==full)return full;var z=nz(
   return clash.some(function(a){return nz(shortAlt(a[0]))==za})?full:alt}
 function shortVars(full){var a=[shortName(full)],b=shortAlt(full);if(b)a.push(b);return a}
 function pickItem(it){var t=shortOn()?shortFor(it.t):it.t;return it.c?t+' -'+it.c:t}
-function shUI(){var e=$('shSt');if(e)e.textContent=shortOn()?'مفعّل':'معطّل'}
+function shUI(){var e=$('shSt');if(e){var on=shortOn();e.textContent=on?'مفعّل':'معطّل';e.className='st '+(on?'on':'off')}}
 function shTg(){save('short',!shortOn());shUI();toast(shortOn()?'تم تفعيل اختصار أسماء المواد':'تم إلغاء اختصار أسماء المواد')}
 function rebuildSug(){PH=PHL.map(function(n){return{t:n}});PR=PRL.map(function(a){return{t:a[0],c:a[1]}})}
 function addPh(n){n=(n||'').trim();if(!n)return;var z=nz(n);if(PHL.some(function(x){return nz(x)==z}))return;PHL.unshift(n);save(phKey(),PHL);rebuildSug()}
@@ -757,7 +763,8 @@ function bxUpd(r){var ib=r.querySelector('.ibn'),g=r.querySelector('.pg');g.firs
   if(q>0&&p>0){var e=Math.floor(q*p/100);b.innerHTML='<bdi dir="ltr">'+esc(qv)+' +'+e+'</bdi> · الإجمالي <bdi dir="ltr">'+(q+e)+'</bdi>';b.style.display='block'}else b.style.display='none'}
 function addItem(n,q,bp){var r=document.createElement('div');r.className='row';
   r.innerHTML='<div class="rel"><input class="in" placeholder="اسم المادة (أول 3 أحرف)" autocomplete="off"></div><input class="qty iq" inputmode="numeric" placeholder="العدد"><div class="pw"><input class="qty ibn" inputmode="decimal" placeholder="%" dir="ltr"><span class="pg"><span></span>%</span></div><button class="x" onclick="rm(this)"><i data-i="x"></i></button><div class="bxl"></div>';
-  hydrate(r);$('items').appendChild(r);var i=r.querySelector('.in');i.value=n||'';r.querySelector('.iq').value=q||'';r.querySelector('.ibn').value=bp||'';suggest(i,function(){return PR},3,null,pickItem);var up=function(){bxUpd(r)};r.querySelector('.iq').addEventListener('input',up);r.querySelector('.ibn').addEventListener('input',up);up()}
+  hydrate(r);$('items').appendChild(r);var i=r.querySelector('.in');i.value=n||'';fixDir(i);i.addEventListener('input',function(){fixDir(i)});i.addEventListener('blur',function(){i.scrollLeft=0});i.addEventListener('picked',function(){fixDir(i);i.scrollLeft=0});r.querySelector('.iq').value=q||'';r.querySelector('.ibn').value=bp||'';suggest(i,function(){return PR},3,null,pickItem);var up=function(){bxUpd(r)};r.querySelector('.iq').addEventListener('input',up);r.querySelector('.ibn').addEventListener('input',up);up()}
+function fixDir(i){i.dir=dirOf(i.value)}
 function rm(b){var p=b.parentNode,c=p.parentNode;if(c.children.length>1)p.remove();else p.querySelectorAll('input').forEach(function(i){i.value=''})}
 
 /* الصورة */
@@ -790,7 +797,7 @@ function pickContact(){if(!(navigator.contacts&&navigator.contacts.select)){var 
     if(!n.length){if(r&&r.length)toast('لا يوجد رقم لهذه الجهة');return}
     setPhone(n[0]);if(n.length>1){var b=$('phChoices');n.forEach(function(v){b.appendChild(chip(v,v==n[0],function(){setPhone(v)}))})}}).catch(function(e){if(e&&e.name!=='AbortError')toast('تعذر فتح جهات الاتصال، انسخ الرقم واضغط لصق',5000)})}
 function collect(){
-  return{id:cur&&cur.id||Date.now(),sent:cur&&cur.sent||0,date:new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
+  return{id:cur&&cur.id||Date.now(),sent:cur&&cur.sent||0,date:new Date().toISOString(),cd:cur&&(cur.cd||cur.date)||new Date().toISOString(),pharm:$('pharm').value.trim(),phone:$('phone').value.trim(),coop:$('coop').value.trim(),
     dists:[].map.call(document.querySelectorAll('.dn'),function(i){return i.value.trim()}).filter(Boolean),
     items:[].map.call(document.querySelectorAll('#items .row'),function(r){return{n:r.querySelector('.in').value.trim(),q:r.querySelector('.iq').value.trim(),b:r.querySelector('.ibn').value.trim()}}).filter(function(x){return x.n}),
     note:$('note').value.trim(),imgs:IMGS}}
@@ -1045,9 +1052,9 @@ function openOrder(id){H.on=false;bubClose();var o=load('orders',[]).filter(func
   $('home').classList.add('hide');$('form').classList.remove('hide');window.scrollTo(0,0)}
 function delOrder(id){ask('حذف هذه الطلبية نهائياً؟',function(){UM=null;save('orders',load('orders',[]).filter(function(x){return x.id!==id}));renderList()})}
 function goHome(){bubClose();H.on=false;$('form').classList.add('hide');$('home').classList.remove('hide');renderList()}
-var HT='';function hTab(k){HT=HT==k?'':k;renderList()}
-function renderList(){var all=load('orders',[]),l=all.filter(function(o){return !o.sent}),l2=all.filter(function(o){return o.sent});$('cnt').textContent=l.length;$('cnt2').textContent=l2.length;$('tU').classList.toggle('on',HT=='u');$('tS').classList.toggle('on',HT=='s');$('boxU').style.display=HT=='u'?'':'none';$('boxS').style.display=HT=='s'?'':'none';
-  function card(o){return'<div class="card ord" style="margin-bottom:8px"><div><b>'+esc(o.pharm)+'</b><div class="mut">'+o.items.length+' مادة · '+new Date(o.date).toLocaleDateString('ar-IQ')+'</div></div><div class="btns"><button class="sec" onclick="openOrder('+o.id+')">فتح</button><button class="dng" onclick="delOrder('+o.id+')">حذف</button></div></div>'}
+var HTB='';function hTab(k){HTB=HTB==k?'':k;renderList()}
+function renderList(){var all=load('orders',[]).sort(function(a,b){return new Date(b.cd||b.date)-new Date(a.cd||a.date)}),l=all.filter(function(o){return !o.sent}),l2=all.filter(function(o){return o.sent});$('cnt').textContent=l.length;$('cnt2').textContent=l2.length;$('tU').classList.toggle('on',HTB=='u');$('tS').classList.toggle('on',HTB=='s');$('boxU').style.display=HTB=='u'?'':'none';$('boxS').style.display=HTB=='s'?'':'none';
+  function card(o){var d=new Date(o.cd||o.date),yr=d.getFullYear()==new Date().getFullYear()?undefined:'numeric';return'<div class="card ord" style="margin-bottom:8px"><div><b>'+esc(o.pharm)+'</b><div class="mut" style="margin-top:3px">'+o.items.length+' مادة</div><div class="meta"><span>'+d.toLocaleDateString('ar-IQ',{day:'numeric',month:'long',year:yr})+'</span><i></i><span>'+d.toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'})+'</span></div></div><div class="btns"><button class="sec" onclick="openOrder('+o.id+')">فتح</button><button class="dng" onclick="delOrder('+o.id+')">حذف</button></div></div>'}
   $('list').innerHTML=l.length?l.map(card).join(''):'<div class="mut">لا توجد طلبيات غير مرسلة.</div>';
   $('list2').innerHTML=l2.length?l2.map(card).join(''):'<div class="mut">لا توجد طلبيات مرسلة.</div>'}
 
